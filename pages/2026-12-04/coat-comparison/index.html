@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <title>AnimalLift 猫狗毛型对比</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: #19212b; background: #eef2f6; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 1700px; margin: auto; }
+    h1 { margin: 0 0 8px; }
+    .intro { color: #526170; margin: 0 0 22px; }
+    h2 { margin: 26px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    article { background: white; border-radius: 14px; padding: 16px; box-shadow: 0 2px 12px #1e293b14; min-width: 0; }
+    h3 { margin: 0 0 12px; }
+    .pair { display: grid; grid-template-columns: minmax(150px, .7fr) minmax(280px, 1.3fr); gap: 10px; }
+    figure { margin: 0; min-width: 0; overflow: hidden; border-radius: 8px; }
+    figure.input-preview, figure.cycle-preview { aspect-ratio: 4 / 3; background: #303943; }
+    figure img { display: block; width: 100%; height: 100%; object-fit: contain; background: #303943; cursor: zoom-in; }
+    figure.cycle-preview img { object-fit: cover; transform: scale(1.34); transition: transform .18s ease, filter .18s ease; }
+    figure.cycle-preview:hover img { transform: scale(1.42); filter: brightness(1.06); }
+    figure.input-preview img { background: #e8edf2; }
+    figcaption, .meta { font-size: 13px; color: #526170; margin-top: 6px; }
+    a { color: #1759a6; }
+    @media (max-width: 850px) { body { padding: 12px; } .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+    #lightbox { display: none; position: fixed; inset: 0; z-index: 1000; align-items: center; justify-content: center; padding: 24px; background: rgba(9, 12, 18, .92); cursor: zoom-out; }
+    #lightbox.open { display: flex; }
+    #lightbox img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 88vh; object-fit: contain; transform: none !important; border-radius: 8px; box-shadow: 0 8px 36px #0009; cursor: default; }
+    #lightbox .close { position: absolute; top: 14px; right: 22px; border: 0; border-radius: 50%; width: 44px; height: 44px; color: white; background: #ffffff22; font-size: 30px; cursor: pointer; }
+    #lightbox .caption { position: absolute; bottom: 14px; left: 12px; right: 12px; color: white; text-align: center; font-size: 14px; }
+    body.modal-open { overflow: hidden; }
+  </style>
+</head>
+<body>
+<main>
+  <nav style="margin:0 0 16px;font-size:14px"><a href="../../../">← 研究网页目录</a></nav>
+  <h1>猫狗毛型对比</h1>
+  <p class="intro">输入图都以完整动物为主、曝光正常。右侧是 AnimalLift 生成的网格、纹理和毛发，经 Blender Cycles 路径追踪渲染（RTX 4080 SUPER、64 samples、OptiX 降噪）。点击任一图片可放大；Cycles 预览在卡片中放大裁切，放大查看时显示完整渲染图。</p>
+
+  <h2>猫</h2>
+  <section class="grid">
+    <article><h3>橘色短毛虎斑</h3><div class="pair"><figure class="input-preview"><img src="inputs/orange_tabby.jpg" alt="橘色虎斑猫输入"><figcaption>输入图</figcaption></figure><figure class="cycle-preview"><img src="results/orange_tabby_preview_cycles.png" alt="橘色虎斑猫 Cycles 渲染"><figcaption>AnimalLift + Cycles</figcaption></figure></div><p class="meta">Brian Adler · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Orange_Tabby_Full_Body.JPG">来源</a></p></article>
+    <article><h3>黑白短毛</h3><div class="pair"><figure class="input-preview"><img src="inputs/tuxedo.png" alt="黑白猫输入"><figcaption>输入图</figcaption></figure><figure class="cycle-preview"><img src="results/tuxedo_preview_cycles.png" alt="黑白猫 Cycles 渲染"><figcaption>AnimalLift + Cycles</figcaption></figure></div><p class="meta">HDeckard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:TuxedoCat.png">来源</a></p></article>
+    <article><h3>波斯长毛</h3><div class="pair"><figure class="input-preview"><img src="inputs/persian.jpg" alt="波斯猫输入"><figcaption>输入图</figcaption></figure><figure class="cycle-preview"><img src="results/persian_preview_cycles.png" alt="波斯猫 Cycles 渲染"><figcaption>AnimalLift + Cycles</figcaption></figure></div><p class="meta">Payman Sazesh · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Persian_Cat_01.jpg">来源</a></p></article>
+    <article><h3>三花短毛</h3><div class="pair"><figure class="input-preview"><img src="inputs/calico.jpg" alt="三花猫输入"><figcaption>输入图</figcaption></figure><figure class="cycle-preview"><img src="results/calico_preview_cycles.png" alt="三花猫 Cycles 渲染"><figcaption>AnimalLift + Cycles</figcaption></figure></div><p class="meta">Rotinato · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Female_Calico_cat.jpg">来源</a></p></article>
+  </section>
+
+  <h2>狗</h2>
+  <section class="grid">
+    <article><h3>贵宾犬卷毛</h3><div class="pair"><figure class="input-preview"><img src="inputs/poodle.jpg" alt="贵宾犬输入"><figcaption>输入图</figcaption></figure><figure class="cycle-preview"><img src="results/poodle_preview_cycles.png" alt="贵宾犬 Cycles 渲染"><figcaption>AnimalLift + Cycles</figcaption></figure></div><p class="meta">Guanaco · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Poodle.jpg">来源</a></p></article>
+    <article><h3>腊肠犬刚毛</h3><div class="pair"><figure class="input-preview"><img src="inputs/dachshund.jpg" alt="腊肠犬输入"><figcaption>输入图</figcaption></figure><figure class="cycle-preview"><img src="results/dachshund_preview_cycles.png" alt="腊肠犬 Cycles 渲染"><figcaption>AnimalLift + Cycles</figcaption></figure></div><p class="meta">Jurriaan Schulman · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Dachshund.jpg">来源</a></p></article>
+    <article><h3>哈士奇双层毛</h3><div class="pair"><figure class="input-preview"><img src="inputs/husky.jpg" alt="哈士奇输入"><figcaption>输入图</figcaption></figure><figure class="cycle-preview"><img src="results/husky_preview_cycles.png" alt="哈士奇 Cycles 渲染"><figcaption>AnimalLift + Cycles</figcaption></figure></div><p class="meta">Pdpics · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Siberian_Husky.jpg">来源</a></p></article>
+    <article><h3>金毛长毛</h3><div class="pair"><figure class="input-preview"><img src="inputs/golden_retriever.jpg" alt="金毛寻回犬输入"><figcaption>输入图</figcaption></figure><figure class="cycle-preview"><img src="results/golden_retriever_preview_cycles.png" alt="金毛 Cycles 渲染"><figcaption>AnimalLift + Cycles</figcaption></figure></div><p class="meta">Chris Stubbs · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:GoldenRetrieverStanding.JPG">来源</a></p></article>
+  </section>
+</main>
+<div id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="图片预览">
+  <button class="close" type="button" aria-label="关闭大图">×</button>
+  <img alt="">
+  <div class="caption"></div>
+</div>
+<script>
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = lightbox.querySelector("img");
+  const lightboxCaption = lightbox.querySelector(".caption");
+  const closeButton = lightbox.querySelector(".close");
+
+  function openImage(image) {
+    const card = image.closest("article");
+    const title = card ? card.querySelector("h3").textContent : image.alt;
+    const kind = image.closest(".cycle-preview") ? "Cycles 光追预览" : "输入照片";
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt;
+    lightboxCaption.textContent = `${title} · ${kind}（按 Esc 或点暗处关闭）`;
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    closeButton.focus();
+  }
+
+  function closeImage() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    lightboxImage.removeAttribute("src");
+  }
+
+  document.querySelectorAll(".pair img").forEach(image => {
+    image.tabIndex = 0;
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-label", `${image.alt}，点击放大`);
+    image.addEventListener("click", () => openImage(image));
+    image.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openImage(image);
+      }
+    });
+  });
+
+  closeButton.addEventListener("click", closeImage);
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeImage();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && lightbox.classList.contains("open")) closeImage();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>单图三维宠物重建 · 研究进展</title>
+<style>
+:root{--ink:#182128;--muted:#505e69;--line:#d9dfe3;--blue:#19578a;--pale:#f1f3f4;--top:58px}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--top)}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-size:clamp(16px,1.27vw,21px);line-height:1.64;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+p,h1,h2,figure{margin:0}
+h1,h2{line-height:1.32;letter-spacing:-.035em;font-weight:650;font-size:clamp(27px,2.48vw,42px);text-wrap:balance}
+b,strong,th{font-weight:650}
+a{color:var(--blue);text-underline-offset:.2em}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:none;padding:0;touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+
+:root{--top:clamp(46px,5.7vh,64px);--gap:clamp(12px,2.05vh,24px);--blue:#175781;--line:#dce1e5}
+.width{width:min(93%,1900px);margin-inline:auto}
+header{height:var(--top);background:white;position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line)}
+header .width,nav,.toolbar,.heading{display:flex;align-items:center}
+header .width,.heading{justify-content:space-between;gap:16px}
+header .width,nav{height:100%}
+nav{gap:clamp(14px,2.45vw,42px);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{font-size:clamp(14px,1.04vw,19px);text-decoration:none;white-space:nowrap;color:#4b5660;height:100%;display:flex;align-items:center}
+nav a[aria-current]{font-weight:650;box-shadow:inset 0 -2px currentColor}nav a[aria-current],nav a:hover,.inline{color:var(--blue)}
+.toolbar{gap:1.5em;white-space:nowrap;font-size:clamp(13px,.94vw,16px);color:#59636e}
+#full{display:flex;align-items:center;gap:.4em}#full[hidden],[hidden]{display:none!important}
+#full svg{width:1.06em;fill:none;stroke:currentColor;stroke-width:1.5}
+section{border-bottom:1px solid var(--line);padding-block:clamp(24px,3.9vh,52px);display:flex;flex-direction:column;justify-content:center;gap:var(--gap);min-height:min(calc(100svh - var(--top)),1230px)}
+section:last-of-type{border:0}
+h1,h2{font-size:clamp(28px,2.37vw,46px);line-height:1.28;letter-spacing:-.03em}
+p{line-height:1.58}
+.lead{margin-top:.45em}
+.note{font-size:.94em}
+.small,figcaption{font-size:clamp(14px,1.04vw,18px);line-height:1.5;color:var(--muted)}
+figcaption{margin-top:.44em}
+figcaption b{color:var(--ink);font-weight:600}
+a{color:var(--blue)}.small a{color:inherit}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.25vw,23px)}
+.opening{display:grid;grid-template-columns:1.24fr 1fr .86fr 1.22fr;gap:clamp(8px,1vw,19px)}
+.opening .photo,.opening .render{overflow:hidden;height:min(30.2vh,18.25vw,392px);position:relative;background:#f2f4f5}
+.opening .photo img{height:100%;width:100%;object-fit:contain}
+.opening .render{margin-top:clamp(7px,1.05vh,16px);background:#575757}
+.opening .ragdoll .render{background:#3a3a3a}
+.opening .render img{position:absolute;top:50%;left:50%;height:155%;width:auto;max-width:none;transform:translate(-53.5%,-56%);object-fit:contain}
+.opening .husky .render img{transform:translate(-53%,-55%)}
+.opening .golden_retriever .render img{transform:translate(-54%,-54.4%)}
+.opening figcaption{color:var(--ink);text-align:center}
+#goal .small{color:#61707a;font-size:clamp(12px,.88vw,16px)}
+#goal .small a{text-decoration:none}
+#goal .small a:hover{text-decoration:underline}
+#goal details{display:inline-block;margin-left:1.25em}
+#goal details[open]{display:block;margin:4px 0 0}
+#goal summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#goal details[open] summary{margin-bottom:2px}
+#goal b{font-weight:600}
+.paper{width:min(100%,129vh,1610px);margin-inline:auto}
+.paper img{border:1px solid #e5e7ea}
+.paper figcaption{font-size:clamp(12px,.9vw,16px);text-align:right}
+.why{display:grid;grid-template-columns:1fr 1fr;column-gap:4.5%;row-gap:8px;font-size:.97em}
+.why b,.methodtext b{font-weight:650}
+.statement{padding-top:.6em;border-top:1px solid var(--line);font-size:.98em}
+.facts{display:grid;grid-template-columns:1.05fr 1fr .91fr;gap:clamp(12px,1.45vw,28px)}
+.facts .img{position:relative;overflow:hidden;background:#f3f4f3;height:clamp(195px,min(24vw,37vh),415px)}
+.facts .img>img{height:100%;object-fit:contain}
+.facts .img>.leg{object-fit:cover;object-position:36% 40%}
+.facts .img>.pug{transform:scale(1.21)}
+.facts figcaption{margin-top:.56em}
+.facts b,.methods b{display:block;margin-bottom:.12em;font-size:1.12em;color:var(--ink)}
+.boundary{mask-image:url(assets/uv-outline-b61f3c01.png);mask-mode:luminance;mask-size:100% 100%;mask-repeat:no-repeat}
+.facts .boundary{height:96%;width:auto;aspect-ratio:1;margin:auto;position:relative;top:2%}
+.facts .boundary img{height:100%;object-fit:contain}
+.evidence{display:grid;grid-template-columns:1.08fr 1fr;gap:4.5%;align-items:center}
+.evidence p{margin-top:.22em}
+table{border-collapse:collapse;width:100%;font-size:.88em;text-align:right;font-variant-numeric:tabular-nums}
+tr{border-top:1px solid var(--line)}thead,tfoot{border-top:1px solid #b0bac1}tfoot{border-bottom:1px solid #b0bac1;font-weight:650}
+td,th{padding:.25em .6em;white-space:nowrap}th{text-align:right}th:first-child{text-align:left}
+.inline{white-space:nowrap;font-size:.86em;font-weight:550;border-bottom:1px solid currentColor}
+#repairs{gap:clamp(9px,1.6vh,22px);padding-block:clamp(16px,2.6vh,34px)}
+.repair-rows{display:grid;grid-template-columns:1fr 1fr;gap:clamp(9px,1.45vh,20px) 3.4%;width:min(100%,163vh);margin-inline:auto;cursor:pointer}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:4px 7px;min-width:0;align-items:center}
+.comparison .shot{aspect-ratio:2.23;overflow:hidden;position:relative;background:#f2f3f2}
+.comparison .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.comparison figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;grid-column:1/-1;margin:0;font-size:clamp(13px,.98vw,17px);font-variant-numeric:tabular-nums}
+.comparison figcaption b{font-size:1.06em}
+.after img,.newvalue{visibility:hidden}
+.shown .after img,.shown .newvalue{visibility:visible}
+.openpair{position:absolute;inset:0;background:#f5f7f8;color:#485864;font-size:clamp(13px,1.03vw,18px);padding:4% 8%;display:grid;align-content:center;text-align:left;line-height:1.62;width:100%}
+.openpair:hover{background:#edf2f5;color:var(--blue)}
+.shown .openpair{display:none}
+#repairs .small{line-height:1.48}
+#repairs .small strong{color:var(--ink)}
+.methods{width:min(100%,181vh);margin-inline:auto}
+.methods .diagram{aspect-ratio:1;position:relative;overflow:hidden;background:#f1f3f4}
+.methods .diagram img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.methods .diagram .fit{width:96%;height:96%;position:absolute;inset:2%}
+.methods .diagram .closeup{position:absolute;width:205%;height:205%;left:-52.5%;top:-104%}
+.methods .diagram .line{filter:drop-shadow(0 0 .6px rgba(31,48,67,.26))}
+.methodtext{display:grid;grid-template-columns:1.25fr 2.1fr;gap:3%;align-items:center;padding-top:var(--gap);border-top:1px solid var(--line)}
+.methodtext p+p{margin-top:.4em}
+.viewrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start}
+.viewrow img{object-fit:contain;height:min(16vh,11.7vw);background:#292f32}
+.viewrow figure:first-child img{background:#292f32;object-fit:cover}
+.viewrow figcaption{text-align:center;margin-top:.28em}
+#methods .small{font-size:clamp(13px,.94vw,17px)}
+#methods .lead{font-size:.99em}
+#results .quad{width:min(100%,166vh);margin-inline:auto;row-gap:var(--gap)}
+.look img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#292f32}
+.look figcaption{text-align:center;color:#344351}
+.source-note{font-size:clamp(13px,.94vw,17px);color:#556270}
+@media(min-width:950px) and (max-height:800px){
+:root{--top:46px;--gap:13px}section{padding-block:19px}h1,h2{font-size:clamp(27px,2.28vw,36px)}
+#repairs{gap:10px;padding-block:16px}
+.repair-rows{width:min(100%,153vh);row-gap:8px}.comparison{row-gap:2px}
+.comparison .shot{aspect-ratio:2.27}
+#methods .methods{width:min(100%,167vh)}
+#methods .methodtext{padding-top:12px}
+.methods figcaption{font-size:14px}.methods b{font-size:1.04em}
+#baseline .paper{width:min(100%,129vh)}
+}
+@media(max-width:1020px){
+.toolbar span{display:none}#full{font-size:0}nav{gap:clamp(14px,1.8vw,24px)}
+body{font-size:16px}.comparison figcaption{font-size:13px}.facts .boundary{max-width:98%}
+#repairs .repair-rows{column-gap:18px}.evidence{gap:2.5%}.methodtext{grid-template-columns:1fr 1.8fr}
+}
+@media screen and (max-width:820px),screen and (max-aspect-ratio:1/1){
+:root{--top:48px;--gap:16px}body{font-size:16px}
+nav{gap:17px}nav a{font-size:14px}
+section{min-height:0;padding-block:32px}
+h1,h2{font-size:clamp(24px,3.4vw,29px);line-height:1.35}
+.heading{align-items:baseline;gap:8px;flex-wrap:wrap}
+.opening,.quad{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+.opening .photo,.opening .render{height:min(31vw,240px)}
+.opening .render{margin-top:5px}
+.opening figcaption{margin-top:4px}
+.why,.evidence,.methodtext{grid-template-columns:1fr;gap:14px}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts .img{height:26vw}.facts .boundary{width:auto;max-width:96%}
+.facts figcaption,.methods figcaption{font-size:14px}
+.facts b,.methods b{font-size:15px}
+#repairs{padding-block:30px}
+.repair-rows{grid-template-columns:1fr;gap:14px}.comparison .shot{aspect-ratio:2.05}
+#methods .viewrow img{height:20vw}#methods .viewrow{gap:7px}
+#methods .viewrow figcaption{font-size:13px}
+.source-note{font-size:13px}
+}
+@media screen and (max-width:540px){
+body{font-size:15px}h1,h2{font-size:23px}.lead{margin-top:.54em}
+.facts{grid-template-columns:1fr;gap:10px}.facts figure{display:flex;gap:11px;align-items:center}
+.facts .img{width:47%;flex:none;height:32vw}
+.facts .boundary{max-width:90%}
+table{font-size:13px}.facts figcaption{font-size:13px}
+.why{gap:10px}.toolbar{gap:0}td,th{padding:4px}
+.opening .photo,.opening .render{height:34vw}
+#goal .small{line-height:1.7}
+#issues .note{font-size:15px}
+.viewrow figcaption{font-size:12px}
+}
+@media print{
+@page{size:A4 landscape;margin:12mm}
+:root{--top:0px}header,.openpair,.inline{display:none!important}
+body{font-size:11pt}.width{width:100%}section{min-height:0;display:block;padding:0;break-before:page;border:0}
+section:first-child{break-before:auto}section>*{margin-bottom:11pt}
+h1,h2{font-size:20pt}.after img,.newvalue{visibility:visible}
+.repair-rows{width:95%;gap:10pt}.comparison .shot{aspect-ratio:2.4}.methods .diagram{max-height:22vw}.facts .img{max-height:22vw}
+}
+/* The three data sources and the choice made for each. */
+#baseline .paper{width:min(100%,120vh,1700px)}
+.inputs-flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.3%;align-items:stretch;font-size:.94em}
+.assembly{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-content:start;background:transparent;border-top:1px solid #b7c3cc;padding:10px 0 0;gap:5px}
+.assembly:first-child,.assembly:nth-child(2){color:var(--ink)}
+.assembly:last-child{border-top-color:var(--blue)}
+.assembly h3,.issue-text h3{font-size:1.13em;margin:0;line-height:1.35}
+.assembly p{color:#45525d;line-height:1.5}
+.decision{display:flex;align-items:center;gap:.7em;font-size:.97em;font-weight:600}
+.decision svg,.flow-arrow{display:block;width:1.7em;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+.assembly:last-child .decision,.assembly:last-child h3{color:var(--blue)}
+#issues{--cell:clamp(99px,min(14.7vh,12.6vw),220px);padding-block:clamp(14px,2.65vh,40px);gap:clamp(12px,1.7vh,22px)}
+#issues .heading{align-items:center}
+#issues .heading .small{font-size:clamp(12px,.95vw,16px)}
+.issue-set{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.issue-row{display:grid;grid-template-columns:minmax(0,24%) minmax(0,1fr);gap:2.8%;align-items:center;border-top:1px solid var(--line);padding-block:clamp(6px,.95vh,13px)}
+.issue-text p{font-size:.89em;color:#4f5a63;margin:.38em 0 0;line-height:1.48}
+.issue-text p b{color:var(--blue);white-space:nowrap}
+.specimens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.05vw,17px);align-items:center}
+.specimen{min-width:0;cursor:zoom-in;display:grid;grid-template-rows:var(--cell) auto;text-align:center;align-items:center;justify-items:stretch;gap:3px}
+.specimen .material{display:flex;align-items:center;justify-content:center;background:#f5f6f6;overflow:hidden;width:100%;height:100%}
+.specimen .cut{display:block;width:auto;height:98%;max-width:100%;aspect-ratio:1}
+.specimen .material img{width:100%;height:100%;object-fit:contain}
+.specimen .material.raw-render img{object-fit:cover;object-position:center 37%}
+.specimen .material.blue-dog img{transform:scale(1.2)}
+.specimen .caption{font-size:clamp(13px,.94vw,17px);line-height:1.32;color:#4c5963;white-space:nowrap}
+.specimen:hover .caption,.specimen:focus-visible .caption{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.copyrow .specimen:nth-child(3){position:relative}
+.copyrow .specimen:nth-child(3):before{position:absolute;content:'';height:93%;top:3%;left:clamp(-9px,-.53vw,-4px);width:1px;background:#bdc6ce}
+.copyrow .specimen:nth-child(-n+2) .material{background:#f1f3f5}
+.copyrow .specimen:nth-child(n+3) .material{background:#f7f5f2}
+#repairs .comparison figcaption{justify-content:space-between}
+#repairs .comparison .state{color:var(--muted)}
+#repairs .shown .comparison .state{color:var(--blue)}
+#repairs .small{min-height:1.6em}
+#repairs #finding{margin-top:.24em;color:var(--ink)}
+#methods .methods{gap:2.55vw}
+#methods .methods figure{position:relative;min-width:0}
+#methods .methods .flow-arrow{position:absolute;width:1.78vw;left:calc(100% + .39vw);top:0;aspect-ratio:1;height:auto;margin-top:calc(50% - .89vw);color:#44758f}
+#methods .methods b{margin-bottom:.2em}
+#methods .methods figcaption{line-height:1.42}
+#methods .methodtext .note{font-size:.95em}
+#methods .methodtext .note b{font-size:1.08em}
+#methods .methodtext p+p{margin-top:.35em}
+#methods .methodtext .viewrow{gap:1vw}
+#methods .methodtext .viewrow figcaption{font-size:clamp(13px,.98vw,17px)}
+#detail{border:0;max-width:min(95vw,122vh);background:white;color:var(--ink);padding:14px;overflow:visible}
+#detail::backdrop{background:rgba(15,19,22,.78)}
+#detail .material{display:flex;align-items:center;justify-content:center;min-width:0;width:min(76vw,76vh);height:min(76vw,76vh);background:#f4f5f4;cursor:zoom-out;overflow:hidden}
+#detail .material .cut{width:100%;height:100%}
+#detail .material.raw-render,#detail .material.blue-dog{width:min(86vw,112vh);height:auto;aspect-ratio:1.67}
+#detail .material img{width:100%;height:100%;object-fit:contain}
+#detail .lightbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:9px;font-size:16px}
+#closeDetail{padding:0 .4em;font-size:23px;line-height:1.15;color:var(--muted)}
+@media screen and (max-height:780px) and (min-width:950px){
+ #issues{--cell:min(13.75vh,12.4vw)}.issue-row{padding-block:6px}.issue-text p{font-size:14px}
+ .assembly{gap:3px;padding-top:7px}#baseline .paper{width:min(100%,119vh)}
+ #repairs .small{font-size:14px}
+}
+@media screen and (max-width:930px),screen and (max-aspect-ratio:1/1){
+ .inputs-flow{grid-template-columns:1fr;gap:0}
+ .assembly{grid-template-columns:17% minmax(0,1fr) 24%;grid-template-rows:auto;gap:9px;align-items:center;padding-block:10px}
+ .assembly p{font-size:14px}.assembly h3{font-size:16px}.decision{gap:5px;font-size:14px}.decision svg{width:1.3em}
+ #issues{--cell:18.5vw}.issue-row{display:block;padding-block:13px}
+ .issue-text{margin-bottom:10px}.issue-text h3{font-size:17px}
+ .issue-text p{margin-top:3px;font-size:15px}
+ #methods .methods{gap:16px 5vw}
+ #methods .methods figure:nth-child(2) .flow-arrow{display:none}
+ #methods .methods .flow-arrow{width:3.4vw;left:calc(100% + .8vw);margin-top:calc(50% - 1.7vw)}
+}
+@media screen and (max-width:580px){
+ .assembly{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:5px}.assembly p{grid-column:1/-1}
+ .assembly .decision{grid-area:1/2}.specimens{grid-template-columns:1fr 1fr;gap:10px}
+ #issues{--cell:37vw}.specimen .caption{font-size:13px}
+ #issues .heading .small,.copyrow .specimen:nth-child(3):before{display:none}
+ #repairs .openpair{padding:4px;font-size:12px;line-height:1.38}
+ #detail{padding:9px}#detail .material{width:83vw;height:83vw}
+}
+@media print{
+ .issue-row{padding-block:4px;break-inside:avoid}#issues{--cell:29mm}
+ .issue-text p{font-size:9pt}.specimen .caption{font-size:9pt}
+ #finding{visibility:visible!important}.state{display:none}.decision{font-size:10pt}
+ #detail{display:none}#issues .heading .small{display:none}
+}
+
+/* Reuse the overall report's typography, frame and spacing. */
+#methods,#generation,#repairs,#results{padding-block:clamp(17px,3vh,42px)}
+#methods .methods{gap:1.65vw;width:min(100%,160vh)}
+#methods .diagram{background:#f1f3f4}
+#methods .diagram .leg{position:absolute;left:-24%;top:-108%;width:275%;height:275%}
+#methods .diagram .focus{display:block;position:absolute;left:10.38%;top:39.7%;width:34.91%;height:34.91%;outline:1px solid #fff;border:2px solid #13648a}
+#methods .methods figure:nth-child(2) .diagram{outline:2px solid #13648a;outline-offset:-2px}
+#methods .diagram .closeup{left:-62.5%;top:-129%;width:225%;height:225%}
+#methods .diagram .closeup svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#methods .diagram .fullskin{position:absolute;display:block;inset:0}
+#methods .diagram .fullskin img{width:113%;height:100%;left:-6.5%}
+#methods .methods figcaption{margin-top:.55em}
+#methods .methods figcaption b{margin-bottom:.06em}
+#methods .methodtext{grid-template-columns:1.07fr 1.55fr;gap:4.5%;padding-top:clamp(9px,1.8vh,23px)}
+#methods .methodtext .viewrow{grid-template-columns:1.3fr 1.55fr 1fr;gap:10px}
+#methods .methodtext .phase{position:relative;display:block;width:100%;height:min(14.5vh,11.6vw);overflow:hidden;background:var(--pale)}
+#methods .methodtext .phase>img{width:100%;height:100%;object-fit:contain}
+#methods .viewrow .view-frame{position:absolute;top:50%;left:50%;width:min(100%,24vh,19vw);aspect-ratio:1.7;overflow:hidden;transform:translate(-50%,-50%)}
+#methods .methodtext .phase{background:#292f32}
+#methods .viewrow .view-frame img{position:absolute;width:260%;height:auto;left:-80%;bottom:-2%}
+#generation .paint-grid,#results .twins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,24px);margin:auto;width:min(100%,161vh)}
+#generation .paint-grid,#results .twins{margin-block:0}
+.paint-grid article,.twins figure{display:grid;min-width:0;gap:8px;align-content:start}
+.paint-grid .target{font-size:.89em;line-height:1.48;color:var(--muted);min-height:4.72em}
+.paint-grid .target b{font-size:1.11em;line-height:1.45;display:block;color:var(--ink);margin-bottom:.16em}
+.rowimg{border:0;position:relative;display:block;width:100%;background:var(--pale);cursor:zoom-in;overflow:hidden}
+.rowimg img{height:100%;width:100%;object-fit:contain}
+.rowimg .material{display:block;height:100%;width:100%}
+.paint-grid .texture{aspect-ratio:1.045;padding:1.5%}
+.paint-grid .model{aspect-ratio:1.57}
+.paint-grid .model img{width:98%;margin-inline:auto}
+#methods .lead,#generation .lead,#repairs .lead,#results .lead{max-width:100%}
+#repairs .comparison .shot img{object-position:50% 65%}
+#repairs .comparison .shot[data-angle=C] img{object-position:50% 72%}
+#repairs .repair-rows{width:min(100%,157vh)}
+#repairs .state{letter-spacing:0}
+#repairs #finding{color:var(--muted)}
+#results .twins{width:min(100%,177vh)}
+#results .twins .rowimg{aspect-ratio:1.42;background:#eff2f3}
+#results .twins .rowimg img{width:111%;margin-inline:-5.5%}
+#results .twins .rowimg img[hidden]{display:none}
+#results .twins .rowimg .smalltag{position:absolute;top:.62em;left:.75em;font-size:clamp(11px,.89vw,16px);color:#475865;line-height:1.1;z-index:1}
+#results .twins figcaption{color:var(--ink);font-size:.94em;font-weight:550;text-align:center;margin:0}
+#results .twins.front{width:min(100%,132vh)}
+#results .twins.front .rowimg{aspect-ratio:1}
+#results .twins.front img{width:100%;margin:0}
+#detail .material.wide{width:min(87vw,114vh);height:auto;aspect-ratio:1.53}
+#detail .material.wide img{width:100%;height:100%;object-fit:contain}
+#detail .material img[hidden]{display:none}
+@media(min-width:950px) and (max-height:800px){
+ #methods,#generation,#repairs,#results{padding-block:16px}
+ #methods .methods{width:min(100%,155vh)}
+ #generation .paint-grid{width:min(100%,157vh)}
+ #generation .target{font-size:.85em}
+ #repairs .repair-rows{width:min(100%,148vh)}
+ #results .twins.front{width:min(100%,130vh)}
+}
+@media screen and (max-width:930px),screen and (max-aspect-ratio:1/1){
+ #methods .methodtext{grid-template-columns:1fr;gap:12px}
+ #methods .methods,#generation .paint-grid,#results .twins{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ #methods .methodtext .phase{height:18vw}
+ #methods .viewrow .view-frame{width:min(100%,30vw)}
+ #methods .methodtext .viewrow{gap:7px}
+ #methods .methodtext .viewrow figcaption{font-size:13px}
+ .paint-grid .target{font-size:14px;min-height:5em}
+ #repairs .repair-rows{grid-template-columns:1fr}
+ #methods,#generation,#repairs,#results{padding-block:29px}
+ #results .twins .rowimg .smalltag{font-size:11px;top:4px;left:5px}
+ #results .twins .rowimg img{width:100%;margin-inline:0}
+}
+@media(max-width:540px){
+ .paint-grid .target{font-size:13px;min-height:6.25em}
+ .paint-grid .target b{font-size:14px}
+ #repairs .openpair{padding:5px;font-size:12px;line-height:1.4}
+ #results .twins figcaption{font-size:14px}
+ #results .twins .rowimg{aspect-ratio:1.22}
+ #methods .methodtext .viewrow figcaption{font-size:12px}
+}
+@media print{
+ #methods .methods,#generation .paint-grid,#results .twins{grid-template-columns:repeat(4,1fr);width:100%}
+ #repairs .after img{visibility:visible!important}
+ #generation .rowimg,#results .twins .rowimg{max-height:54mm}
+ #generation .target{font-size:10pt}
+ #repairs .repair-rows{width:100%}
+}
+
+</style>
+</head>
+<body>
+<header><div class="width">
+<nav aria-label="报告目录">
+<a href="#goal" aria-current="location">研究目标</a>
+<a href="#baseline">现有工作</a>
+<a href="#issues">数据问题</a>
+<a href="#methods">调整 UV</a>
+<a href="#generation">生成贴图</a>
+<a href="#repairs">平滑接缝</a>
+<a href="#results">当前结果</a>
+</nav>
+<div class="toolbar"><span>← → 切换章节</span><button type="button" id="full" title="全屏 · F" aria-label="切换全屏"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M2 13v5h5M13 18h5v-5"/></svg>全屏</button></div>
+</div></header>
+<main class="width">
+<section id="goal">
+<div><h1>从一张日常照片重建三维宠物</h1>
+<p class="lead">我们的目标是从不同姿势和角度的照片中，还原每只宠物的体型、花纹和毛发。</p></div>
+<div class="opening"><figure class="orange_tabby"><div class="photo"><img src="assets/figure-01-8ed18298.jpg" alt="橘猫输入照片"></div><div class="render"><img src="assets/figure-02-ae5a27c5.png" alt="橘猫本地三维重建渲染"></div><figcaption>橘猫</figcaption></figure>
+<figure class="ragdoll"><div class="photo"><img src="assets/figure-03-18b018c5.jpg" alt="布偶猫输入照片"></div><div class="render"><img src="assets/figure-04-719a4ed8.png" alt="布偶猫本地三维重建渲染"></div><figcaption>布偶猫</figcaption></figure>
+<figure class="husky"><div class="photo"><img src="assets/figure-05-98cafb18.jpg" alt="哈士奇输入照片"></div><div class="render"><img src="assets/figure-06-4f203edd.png" alt="哈士奇本地三维重建渲染"></div><figcaption>哈士奇</figcaption></figure>
+<figure class="golden_retriever"><div class="photo"><img src="assets/figure-07-98125cbc.jpg" alt="金毛寻回犬输入照片"></div><div class="render"><img src="assets/figure-08-679e42f5.png" alt="金毛寻回犬本地三维重建渲染"></div><figcaption>金毛寻回犬</figcaption></figure></div>
+<div class="source-note">上排为输入照片，下排为本地复现的三维重建结果。<details class="small"><summary>照片来源</summary><a href="https://commons.wikimedia.org/wiki/File:Orange_Tabby_Full_Body.JPG" rel="noopener" target="_blank">Brian Adler</a> (公有领域) · <a href="https://commons.wikimedia.org/wiki/File:Ragdoll.jpg" rel="noopener" target="_blank">Desaix83, d&#x27;après le travail d&#x27;Heikki Siltala</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Siberian_Husky.jpg" rel="noopener" target="_blank">Pdpics</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:GoldenRetrieverStanding.JPG" rel="noopener" target="_blank">Chris Stubbs</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>)</details></div>
+</section>
+
+<section id="baseline">
+<div><h2>AnimalLift 提供了可复用的体型和毛发基础</h2>
+<p class="lead">AnimalLift 从一张照片重建三维动物。训练时，每张图片都配有对应的三维网格、UV 贴图和毛发数据。</p></div>
+<figure class="paper"><img src="assets/figure-09-37d9009d.png" alt="AnimalLift 论文中的狼：单张照片、三维网格、展开贴图、毛发图和带毛重建结果"><figcaption>图源　<a href="https://github.com/Chuny1/AnimalLift" target="_blank" rel="noopener">AnimalLift 项目原图</a>　·　<a href="https://arxiv.org/html/2609.09513v1#S3" target="_blank" rel="noopener">论文第 3 节 · 数据制作</a></figcaption></figure>
+
+<div class="inputs-flow" aria-label="原始训练数据的来源和我们的处理方式">
+<div class="assembly"><h3>三维网格</h3><p>美术人员在同一套 SMAL 模板上雕刻不同品种的体型，各部位的顶点一一对应。</p><div class="decision"><svg viewBox="0 0 38 15" aria-hidden="true"><path d="M0 7.5H36 M29 1l7 6.5-7 6.5"/></svg>沿用各品种的底模</div></div>
+<div class="assembly"><h3>毛发</h3><p>美术人员先梳理基础毛发，再按动物的体型和部位调整毛长、密度和卷曲度。</p><div class="decision"><svg viewBox="0 0 38 15" aria-hidden="true"><path d="M0 7.5H36 M29 1l7 6.5-7 6.5"/></svg>沿用毛发模板</div></div>
+<div class="assembly"><h3>UV 贴图</h3><p>原工作先制作基础贴图，再用 Qwen-Image-Edit 在平面上生成不同的毛色和花纹。</p><div class="decision"><svg viewBox="0 0 38 15" aria-hidden="true"><path d="M0 7.5H36 M29 1l7 6.5-7 6.5"/></svg>本阶段重点改进贴图</div></div>
+</div>
+</section>
+<section id="issues">
+<div><div class="heading"><h2>训练贴图中的断色、错配和重复</h2><span class="small">点击样本放大</span></div>
+<p class="lead">我们原计划直接微调模型。检查训练集时发现，希望模型避免的断色和偏色，已经出现在它要学习的贴图里。</p></div>
+<div class="issue-set">
+<div class="issue-row"><div class="issue-text"><h3>接缝断色</h3><p>腿和躯干在三维上相连，展开后却相隔很远。两边的颜色很难刚好接上。</p></div><div class="specimens"><button type="button" class="specimen" aria-label="放大 暹罗猫后腿和棕色躯干之间的硬边" title="暹罗猫后腿和棕色躯干之间的硬边"><span class="material raw-render"><img loading="lazy" decoding="async" alt="暹罗猫后腿和棕色躯干之间的硬边" src="assets/figure-10-2b85f4de.webp"></span><span class="caption">暹罗猫 · 后腿</span></button>
+<button type="button" class="specimen" aria-label="放大 波斯猫前腿上方的浅橙色突变" title="波斯猫前腿上方的浅橙色突变"><span class="material raw-render"><img loading="lazy" decoding="async" alt="波斯猫前腿上方的浅橙色突变" src="assets/figure-11-6a4a58d4.webp"></span><span class="caption">波斯猫 · 前腿</span></button>
+<button type="button" class="specimen" aria-label="放大 曼基康短腿猫的横纹在腿根处中断" title="曼基康短腿猫的横纹在腿根处中断"><span class="material raw-render"><img loading="lazy" decoding="async" alt="曼基康短腿猫的横纹在腿根处中断" src="assets/figure-12-36ea503b.webp"></span><span class="caption">曼基康短腿猫 · 腿根</span></button>
+<button type="button" class="specimen" aria-label="放大 缅因猫浅色前胸与深色前腿的交界" title="缅因猫浅色前胸与深色前腿的交界"><span class="material raw-render"><img loading="lazy" decoding="async" alt="缅因猫浅色前胸与深色前腿的交界" src="assets/figure-13-796bb2b8.webp"></span><span class="caption">缅因猫 · 前胸</span></button></div></div>
+<div class="issue-row"><div class="issue-text"><h3>不同部位的花纹不协调</h3><p>脸、四肢和尾巴各自有花纹，组合起来却不像同一只动物。</p></div><div class="specimens"><button type="button" class="specimen" aria-label="放大 虎斑脸与黑色躯干" title="虎斑脸与黑色躯干"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="虎斑脸与黑色躯干" src="assets/figure-14-5a0534b4.png"></span></span><span class="caption">虎斑脸、黑色躯干</span></button>
+<button type="button" class="specimen" aria-label="放大 腿部色块与躯干差异明显" title="腿部色块与躯干差异明显"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="腿部色块与躯干差异明显" src="assets/figure-15-68073945.png"></span></span><span class="caption">棕色躯干、深色腿</span></button>
+<button type="button" class="specimen" aria-label="放大 橘色身体与黑白环纹尾巴" title="橘色身体与黑白环纹尾巴"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="橘色身体与黑白环纹尾巴" src="assets/figure-16-69489297.png"></span></span><span class="caption">橘色身体、黑白环尾</span></button>
+<button type="button" class="specimen" aria-label="放大 花脸和浅色躯干的花纹差异" title="花脸和浅色躯干的花纹差异"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="花脸和浅色躯干的花纹差异" src="assets/figure-17-b81e382e.png"></span></span><span class="caption">三花脸、浅色身体</span></button></div></div>
+<div class="issue-row"><div class="issue-text"><h3>整体配色失真</h3><p>有些贴图从脸到四肢都偏蓝或偏紫，贴回模型后，整身毛色也会跟着偏。</p></div><div class="specimens"><button type="button" class="specimen" aria-label="放大 巴哥犬整体偏蓝的原始渲染" title="巴哥犬整体偏蓝的原始渲染"><span class="material blue-dog"><img loading="lazy" decoding="async" alt="巴哥犬整体偏蓝的原始渲染" src="assets/figure-18-9dfb109f.png"></span><span class="caption">全身偏蓝</span></button>
+<button type="button" class="specimen" aria-label="放大 高饱和蓝色虎斑的猫科贴图" title="高饱和蓝色虎斑的猫科贴图"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="高饱和蓝色虎斑的猫科贴图" src="assets/figure-19-c04fabea.png"></span></span><span class="caption">蓝色虎斑</span></button>
+<button type="button" class="specimen" aria-label="放大 毛色偏紫红的犬类贴图" title="毛色偏紫红的犬类贴图"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="毛色偏紫红的犬类贴图" src="assets/figure-20-97eac51f.png"></span></span><span class="caption">毛色偏紫红</span></button>
+<button type="button" class="specimen" aria-label="放大 巴哥犬的脸、躯干和四肢都偏粉紫" title="巴哥犬的脸、躯干和四肢都偏粉紫"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="巴哥犬的脸、躯干和四肢都偏粉紫" src="assets/figure-21-ba4b2300.png"></span></span><span class="caption">巴哥犬偏粉紫</span></button></div></div>
+<div class="issue-row copyrow"><div class="issue-text"><h3>不同体型重复使用同一张贴图</h3><p>猫狗的 <b>7,380</b> 个贴图文件去重后只剩 <b>3,771</b> 张，约一半重复。</p></div><div class="specimens"><button type="button" class="specimen" aria-label="放大 阿比西尼亚猫与安第斯长尾虎猫混合体型使用的贴图" title="阿比西尼亚猫与安第斯长尾虎猫混合体型使用的贴图"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="阿比西尼亚猫与安第斯长尾虎猫混合体型使用的贴图" src="assets/figure-22-5a7de70d.png"></span></span><span class="caption">阿比西尼亚猫 × 长尾虎猫</span></button>
+<button type="button" class="specimen" aria-label="放大 缅因猫与斯里兰卡渔猫混合体型使用的贴图" title="缅因猫与斯里兰卡渔猫混合体型使用的贴图"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="缅因猫与斯里兰卡渔猫混合体型使用的贴图" src="assets/figure-22-5a7de70d.png"></span></span><span class="caption">缅因猫 × 渔猫</span></button>
+<button type="button" class="specimen" aria-label="放大 巴吉度犬使用的贴图" title="巴吉度犬使用的贴图"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="巴吉度犬使用的贴图" src="assets/figure-23-10be888b.png"></span></span><span class="caption">巴吉度犬</span></button>
+<button type="button" class="specimen" aria-label="放大 巴吉度犬和比格犬混合体型使用的贴图" title="巴吉度犬和比格犬混合体型使用的贴图"><span class="material atlas"><span class="cut boundary"><img loading="lazy" decoding="async" alt="巴吉度犬和比格犬混合体型使用的贴图" src="assets/figure-23-10be888b.png"></span></span><span class="caption">巴吉度犬 × 比格犬</span></button></div></div>
+</div>
+</section>
+
+<section id="methods">
+<div><h2>重新展开 UV，让四肢和躯干连成一片</h2>
+<p class="lead">沿用原来的布局，即使加强提示词，腿根的花纹仍容易断开。我们重新选择切缝，把肩背和四肢放在一起，让花纹可以直接画过去。</p></div>
+<div class="quad methods">
+<figure><div class="diagram"><span class="fit"><img loading="lazy" decoding="async" alt="孟加拉猫的完整 G34 贴图" src="assets/figure-24-96375ea6.png"></span><span class="focus" aria-hidden="true"></span></div><figcaption><b>统一的 UV 布局</b>同一部位在不同品种的贴图上位置一致。</figcaption></figure><figure><div class="diagram"><span class="leg"><img loading="lazy" decoding="async" alt="左前腿和肩部在同一块 UV 上连续展开" src="assets/figure-24-96375ea6.png"></span></div><figcaption><b>前腿与肩部</b>从肩部到前腿，斑点沿同一块表面延伸。</figcaption></figure><figure><div class="diagram"><span class="closeup"><img loading="lazy" decoding="async" alt="头部两侧和颈部的对应边" src="assets/figure-24-96375ea6.png"><svg viewBox="0 0 1024 1024" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-label="同色的头颈边缘在三维上相接"><polyline points="353.640,784.490 342.455,798.132 338.795,833.220 342.744,862.254 346.020,889.764 361.750,905.047 357.282,917.664 356.685,933.835 357.860,935.986 358.597,937.517 359.140,938.860 359.576,940.118 359.938,941.326 360.247,942.503 360.515,943.656 360.752,944.792 360.963,945.915 361.150,947.026 361.313,948.128 361.452,949.223 361.566,950.313 361.650,951.401 361.704,952.492 361.723,953.600 361.063,954.642 360.405,955.609 359.731,956.537 359.041,957.444 358.336,958.337 357.619,959.221 356.892,960.100 356.157,960.975 355.415,961.850 354.668,962.726 353.919,963.602 353.168,964.480 352.417,965.360 351.666,966.240 350.915,967.121 350.165,968.002" stroke="#009459"/><polyline points="434.500,663.012 428.236,658.871 419.018,664.476 414.287,674.854 411.542,685.644 414.404,695.237 409.032,700.096 404.131,705.630 403.708,706.098 403.286,706.566 402.864,707.033 402.441,707.501 402.019,707.969 401.597,708.436 401.175,708.904 400.752,709.372 400.330,709.839 399.908,710.307 399.485,710.775 399.063,711.242 398.641,711.710 398.219,712.178 397.796,712.646 397.374,713.113 396.891,713.300 396.408,713.486 395.925,713.673 395.442,713.859 394.960,714.045 394.477,714.232 393.994,714.418 393.511,714.605 393.028,714.791 392.545,714.978 392.062,715.164 391.579,715.351 391.096,715.537 390.614,715.724 390.131,715.910 389.648,716.096" stroke="#009459"/><polyline points="670.360,784.490 681.545,798.132 685.205,833.220 681.256,862.254 677.980,889.764 662.250,905.047 666.718,917.664 667.315,933.835 666.149,935.981 665.419,937.510 664.883,938.853 664.453,940.109 664.097,941.317 663.794,942.493 663.531,943.647 663.300,944.783 663.095,945.905 662.913,947.016 662.756,948.118 662.622,949.213 662.515,950.303 662.436,951.391 662.388,952.482 662.374,953.589 663.040,954.625 663.705,955.586 664.385,956.510 665.081,957.413 665.791,958.302 666.513,959.181 667.246,960.056 667.987,960.928 668.734,961.799 669.485,962.670 670.240,963.543 670.995,964.417 671.752,965.293 672.508,966.169 673.263,967.046 674.019,967.923" stroke="#ce2479"/><polyline points="589.500,663.012 595.764,658.871 604.982,664.476 609.713,674.854 612.458,685.644 609.596,695.237 614.968,700.096 619.869,705.630 620.292,706.098 620.714,706.566 621.136,707.033 621.559,707.501 621.981,707.969 622.403,708.436 622.825,708.904 623.248,709.372 623.670,709.839 624.092,710.307 624.515,710.775 624.937,711.242 625.359,711.710 625.781,712.178 626.204,712.646 626.626,713.113 627.109,713.300 627.592,713.486 628.075,713.673 628.558,713.859 629.040,714.045 629.523,714.232 630.006,714.418 630.489,714.605 630.972,714.791 631.455,714.978 631.938,715.164 632.421,715.351 632.904,715.537 633.386,715.724 633.869,715.910 634.352,716.096" stroke="#ce2479"/></svg></span></div><figcaption><b>头颈两侧的切缝</b>同色的两段边在三维模型上相接。</figcaption></figure><figure><div class="diagram"><span class="fullskin"><img loading="lazy" decoding="async" alt="孟加拉猫贴图网格侧面，四肢和躯干斑纹自然过渡" src="assets/figure-25-b1ae658f.png"></span></div><figcaption><b>贴回网格</b>从侧面看肩部、腿根和腰侧的花纹。</figcaption></figure>
+</div>
+<div class="methodtext">
+<div class="note"><p><b>把正面细节反投影到 UV</b></p><p>脸部展开后会变形。我们在正面渲染图上处理细节，再沿原相机视角把颜色写回对应的网格表面。</p></div>
+<div class="viewrow">
+<figure><span class="phase"><img loading="lazy" decoding="async" alt="孟加拉猫混合版正面细节原稿" src="assets/figure-26-8d4a7c94.png"></span><figcaption>正面细节稿</figcaption></figure><figure><span class="phase"><span class="view-frame"><img loading="lazy" decoding="async" alt="反投影后的脸部 UV" src="assets/figure-24-96375ea6.png"></span></span><figcaption>写回脸部 UV</figcaption></figure><figure><span class="phase"><img loading="lazy" decoding="async" alt="同一只孟加拉猫的贴图网格正面" src="assets/figure-27-01518769.png"></span><figcaption>正面渲染</figcaption></figure></div></div></section>
+<section id="generation">
+<div><div class="heading"><h2>按品种的典型花色生成整张贴图</h2><span class="small">点击贴图或模型放大</span></div>
+<p class="lead">我们用 UV 模板固定各部位的位置和变形，再用文字指定底色、斑纹形状和分布，让 GPT Image 2 为每个个体重新绘制花纹。</p></div>
+<div class="paint-grid">
+<article><div class="target"><b>孟加拉猫 · 黑银玫瑰斑</b>银白底，肩部斑点小，腰侧斑块大，尾巴有深色环纹。</div><button class="rowimg texture" type="button" aria-label="放大孟加拉猫 · 黑银玫瑰斑 · 整张生成稿"><span class="material"><img loading="lazy" decoding="async" alt="孟加拉猫 · 黑银玫瑰斑 · 整张生成稿" src="assets/figure-28-7e074362.png"></span></button><button class="rowimg model" type="button" aria-label="放大孟加拉猫 · 黑银玫瑰斑 · 贴回原网格"><span class="material wide"><img loading="lazy" decoding="async" alt="孟加拉猫 · 黑银玫瑰斑 · 贴回原网格" src="assets/figure-29-5403e163.png"></span></button></article>
+<article><div class="target"><b>缅因猫 · 三花</b>白底，肩背和后腿分布橘黑色块，尾巴黑橘相间。</div><button class="rowimg texture" type="button" aria-label="放大缅因猫 · 三花 · 整张生成稿"><span class="material"><img loading="lazy" decoding="async" alt="缅因猫 · 三花 · 整张生成稿" src="assets/figure-30-17774d33.png"></span></button><button class="rowimg model" type="button" aria-label="放大缅因猫 · 三花 · 贴回原网格"><span class="material wide"><img loading="lazy" decoding="async" alt="缅因猫 · 三花 · 贴回原网格" src="assets/figure-31-af8c1b89.png"></span></button></article>
+<article><div class="target"><b>哈士奇 · 铜红白</b>背部和尾背为铜红色，口鼻、前胸、四脚和尾尖为白色。</div><button class="rowimg texture" type="button" aria-label="放大哈士奇 · 铜红白 · 整张生成稿"><span class="material"><img loading="lazy" decoding="async" alt="哈士奇 · 铜红白 · 整张生成稿" src="assets/figure-32-274eef53.png"></span></button><button class="rowimg model" type="button" aria-label="放大哈士奇 · 铜红白 · 贴回原网格"><span class="material wide"><img loading="lazy" decoding="async" alt="哈士奇 · 铜红白 · 贴回原网格" src="assets/figure-33-229a8d63.png"></span></button></article>
+<article><div class="target"><b>喜乐蒂牧羊犬 · 蓝陨石三色</b>蓝灰底配不规则黑斑，眉上点缀暖棕色，颈胸留白。</div><button class="rowimg texture" type="button" aria-label="放大喜乐蒂牧羊犬 · 蓝陨石三色 · 整张生成稿"><span class="material"><img loading="lazy" decoding="async" alt="喜乐蒂牧羊犬 · 蓝陨石三色 · 整张生成稿" src="assets/figure-34-53398494.png"></span></button><button class="rowimg model" type="button" aria-label="放大喜乐蒂牧羊犬 · 蓝陨石三色 · 贴回原网格"><span class="material wide"><img loading="lazy" decoding="async" alt="喜乐蒂牧羊犬 · 蓝陨石三色 · 贴回原网格" src="assets/figure-35-a8098e05.png"></span></button></article>
+</div></section>
+<section id="repairs">
+<div><div class="heading"><h2>沿三维接缝平滑颈侧和下巴的色差</h2><button id="toggle" class="inline" type="button" aria-controls="grid" aria-expanded="false">显示平滑结果</button></div>
+<p class="lead">头颈两侧和下巴在 UV 上仍然分开。生成后，我们沿网格找回接缝两侧相邻的位置，让颜色在接缝附近逐渐过渡。</p></div>
+<div class="repair-rows" id="grid">
+<figure class="comparison"><div class="shot" data-angle="L"><img loading="lazy" decoding="async" alt="哈士奇 · 耳后 · 生成后" src="assets/figure-36-e521b4fb.jpg"></div><div class="shot after" data-angle="L"><img loading="lazy" decoding="async" alt="哈士奇 · 耳后 · 平滑后" src="assets/figure-37-38b99c59.jpg"><button type="button" class="openpair" aria-label="显示哈士奇 · 耳后等六组平滑对比">黑色脸斑在耳后突然收成一条直边。</button></div><figcaption><b>哈士奇 · 耳后</b><span class="state">生成后</span></figcaption></figure>
+<figure class="comparison"><div class="shot" data-angle="C"><img loading="lazy" decoding="async" alt="暹罗猫 · 下巴 · 生成后" src="assets/figure-38-42a53560.jpg"></div><div class="shot after" data-angle="C"><img loading="lazy" decoding="async" alt="暹罗猫 · 下巴 · 平滑后" src="assets/figure-39-5e5a9b4f.jpg"><button type="button" class="openpair" aria-label="显示暹罗猫 · 下巴等六组平滑对比">下巴和脖子之间有一条浅色折线。</button></div><figcaption><b>暹罗猫 · 下巴</b><span class="state">生成后</span></figcaption></figure>
+<figure class="comparison"><div class="shot" data-angle="L"><img loading="lazy" decoding="async" alt="阿比西尼亚猫 · 颈侧 · 生成后" src="assets/figure-40-605f8c48.jpg"></div><div class="shot after" data-angle="L"><img loading="lazy" decoding="async" alt="阿比西尼亚猫 · 颈侧 · 平滑后" src="assets/figure-41-1751cdbb.jpg"><button type="button" class="openpair" aria-label="显示阿比西尼亚猫 · 颈侧等六组平滑对比">脸颊的深棕色与颈侧浅毛分界明显。</button></div><figcaption><b>阿比西尼亚猫 · 颈侧</b><span class="state">生成后</span></figcaption></figure>
+<figure class="comparison"><div class="shot" data-angle="C"><img loading="lazy" decoding="async" alt="德国牧羊犬 · 下颌 · 生成后" src="assets/figure-42-84b09f55.jpg"></div><div class="shot after" data-angle="C"><img loading="lazy" decoding="async" alt="德国牧羊犬 · 下颌 · 平滑后" src="assets/figure-43-034ed619.jpg"><button type="button" class="openpair" aria-label="显示德国牧羊犬 · 下颌等六组平滑对比">下颌的黄褐色沿折线切入深色颈毛。</button></div><figcaption><b>德国牧羊犬 · 下颌</b><span class="state">生成后</span></figcaption></figure>
+<figure class="comparison"><div class="shot" data-angle="L"><img loading="lazy" decoding="async" alt="布偶猫 · 脸颊 · 生成后" src="assets/figure-44-e3a259aa.jpg"></div><div class="shot after" data-angle="L"><img loading="lazy" decoding="async" alt="布偶猫 · 脸颊 · 平滑后" src="assets/figure-45-22ee61df.jpg"><button type="button" class="openpair" aria-label="显示布偶猫 · 脸颊等六组平滑对比">浅色脸颊下缘有一小块突出的尖角。</button></div><figcaption><b>布偶猫 · 脸颊</b><span class="state">生成后</span></figcaption></figure>
+<figure class="comparison"><div class="shot" data-angle="C"><img loading="lazy" decoding="async" alt="巴吉度猎犬 · 喉部 · 生成后" src="assets/figure-46-20167eac.jpg"></div><div class="shot after" data-angle="C"><img loading="lazy" decoding="async" alt="巴吉度猎犬 · 喉部 · 平滑后" src="assets/figure-47-4d50e944.jpg"><button type="button" class="openpair" aria-label="显示巴吉度猎犬 · 喉部等六组平滑对比">耳根下方的棕色与白色喉部交界生硬。</button></div><figcaption><b>巴吉度猎犬 · 喉部</b><span class="state">生成后</span></figcaption></figure>
+</div><div class="small"><p id="finding" hidden>左图为生成贴图直接上模，右图为同一视角下的接缝平滑结果。</p></div></section>
+<section id="results">
+<div><div class="heading"><h2>已完成 760 套猫狗外观</h2><button id="swapView" class="inline" type="button" aria-controls="pairs" aria-pressed="false">查看正面</button></div>
+<p class="lead">覆盖 49 个犬种和 27 个猫科品种或物种，每种有 1 张母版和 9 张新外观。上排是贴图网格，下排是相同机位的带毛渲染。</p></div>
+<div class="twins" id="pairs">
+<figure><button type="button" class="rowimg pairview" aria-label="放大孟加拉猫的Mesh图"><span class="smalltag">Mesh</span><span class="material wide"><img loading="lazy" decoding="async" alt="孟加拉猫 · Mesh · 全身" src="assets/figure-25-b1ae658f.png"><img loading="lazy" decoding="async" alt="孟加拉猫 · Mesh · 正面" hidden src="assets/figure-27-01518769.png"></span></button><button type="button" class="rowimg pairview" aria-label="放大孟加拉猫的带毛图"><span class="smalltag">带毛</span><span class="material wide"><img loading="lazy" decoding="async" alt="孟加拉猫 · 带毛 · 全身" src="assets/figure-48-0f49bbc5.png"><img loading="lazy" decoding="async" alt="孟加拉猫 · 带毛 · 正面" hidden src="assets/figure-49-64e0f614.png"></span></button><figcaption>孟加拉猫</figcaption></figure>
+<figure><button type="button" class="rowimg pairview" aria-label="放大哈士奇的Mesh图"><span class="smalltag">Mesh</span><span class="material wide"><img loading="lazy" decoding="async" alt="哈士奇 · Mesh · 全身" src="assets/figure-50-275c347e.png"><img loading="lazy" decoding="async" alt="哈士奇 · Mesh · 正面" hidden src="assets/figure-51-1f5baa27.png"></span></button><button type="button" class="rowimg pairview" aria-label="放大哈士奇的带毛图"><span class="smalltag">带毛</span><span class="material wide"><img loading="lazy" decoding="async" alt="哈士奇 · 带毛 · 全身" src="assets/figure-52-73671668.png"><img loading="lazy" decoding="async" alt="哈士奇 · 带毛 · 正面" hidden src="assets/figure-53-ad295054.png"></span></button><figcaption>哈士奇</figcaption></figure>
+<figure><button type="button" class="rowimg pairview" aria-label="放大暹罗猫的Mesh图"><span class="smalltag">Mesh</span><span class="material wide"><img loading="lazy" decoding="async" alt="暹罗猫 · Mesh · 全身" src="assets/figure-54-49e12d8c.png"><img loading="lazy" decoding="async" alt="暹罗猫 · Mesh · 正面" hidden src="assets/figure-55-acfa2bca.png"></span></button><button type="button" class="rowimg pairview" aria-label="放大暹罗猫的带毛图"><span class="smalltag">带毛</span><span class="material wide"><img loading="lazy" decoding="async" alt="暹罗猫 · 带毛 · 全身" src="assets/figure-56-44f84170.png"><img loading="lazy" decoding="async" alt="暹罗猫 · 带毛 · 正面" hidden src="assets/figure-57-62db23f3.png"></span></button><figcaption>暹罗猫</figcaption></figure>
+<figure><button type="button" class="rowimg pairview" aria-label="放大金毛寻回犬的Mesh图"><span class="smalltag">Mesh</span><span class="material wide"><img loading="lazy" decoding="async" alt="金毛寻回犬 · Mesh · 全身" src="assets/figure-58-836827f6.png"><img loading="lazy" decoding="async" alt="金毛寻回犬 · Mesh · 正面" hidden src="assets/figure-59-7de3c3fb.png"></span></button><button type="button" class="rowimg pairview" aria-label="放大金毛寻回犬的带毛图"><span class="smalltag">带毛</span><span class="material wide"><img loading="lazy" decoding="async" alt="金毛寻回犬 · 带毛 · 全身" src="assets/figure-60-84ac0762.png"><img loading="lazy" decoding="async" alt="金毛寻回犬 · 带毛 · 正面" hidden src="assets/figure-61-7c3c66c3.png"></span></button><figcaption>金毛寻回犬</figcaption></figure>
+</div></section>
+</main>
+<dialog id="detail" aria-label="放大样本"><div id="zoomed"></div><div class="lightbar"><span id="zoomTitle"></span><button type="button" aria-label="关闭大图" id="closeDetail">×</button></div></dialog>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const sections=all('main section'),tabs=all('nav a'),toggle=$('#toggle'),grid=$('#grid'),finding=$('#finding');
+function revealed(){return grid.classList.contains('shown')}
+function showAfter(state){
+ grid.classList.toggle('shown',state);
+ toggle.setAttribute('aria-expanded',String(state));
+ toggle.textContent=state?'收起对比':'显示平滑结果';
+ all('#grid .state').forEach(el=>el.textContent=state?'生成后　/　平滑后':'生成后');
+ all('.after img').forEach(e=>e.setAttribute('aria-hidden',String(!state)));
+ finding.style.visibility=state?'visible':'hidden';finding.setAttribute('aria-hidden',String(!state));
+}
+function track(){
+ const n=sections.reduce((idx,e,k)=>e.getBoundingClientRect().top<=innerHeight*.34?k:idx,0);
+ if(current===n)return;
+ current=n;
+ tabs.forEach((e,k)=>k===n?e.setAttribute('aria-current','location'):e.removeAttribute('aria-current'));
+ const strip=$('nav'),loc=tabs[n].getBoundingClientRect(),v=strip.getBoundingClientRect();
+ if(loc.left<v.left||loc.right>v.right)strip.scrollLeft+=loc.left-v.left-8;
+}
+function step(d){
+ track();
+ if(current===repairIndex&&revealed()!==(d>0)){showAfter(d>0);return}
+ const j=current+d;
+ if(j<0||j>=sections.length)return;
+ if(j===repairIndex)showAfter(d<0);
+ sections[j].scrollIntoView({block:'start'});track()
+}
+const repairIndex=sections.indexOf($('#repairs'));
+let current=-1;
+toggle.addEventListener('click',()=>showAfter(!revealed()));
+grid.addEventListener('click',()=>showAfter(!revealed()));
+tabs[repairIndex].addEventListener('click',()=>showAfter(false));
+finding.hidden=false;
+const full=$('#full');
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.title='请使用浏览器的全屏功能'}}
+full.addEventListener('click',fullscreen);if(!document.fullscreenEnabled)full.hidden=true;
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||detail.open)return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.code==='Space'){e.preventDefault();step(1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}
+ else if(e.code==='KeyF'){e.preventDefault();fullscreen()}
+});
+window.addEventListener('resize',track);window.addEventListener('scroll',track,{passive:true});window.addEventListener('load',track);
+showAfter(false);track();
+
+const detail=$('#detail'),zoomed=$('#zoomed'),zoomTitle=$('#zoomTitle'),examples=all('.specimen');
+function zoomExample(button){
+ const material=button.querySelector('.material').cloneNode(true);
+ zoomed.replaceChildren(material);
+ zoomTitle.textContent=material.querySelector('img').alt;
+ detail.showModal();
+}
+examples.forEach(btn=>btn.addEventListener('click',()=>zoomExample(btn)));
+const swapView=$('#swapView'),pairGrid=$('#pairs');
+let front=false;
+swapView.addEventListener('click',()=>{
+ front=!front;
+ pairGrid.classList.toggle('front',front);
+ swapView.textContent=front?'查看全身':'查看正面';
+ swapView.setAttribute('aria-pressed',String(front));
+ all('.pairview .material').forEach(mat=>{
+  mat.classList.toggle('wide',!front);
+  mat.children[0].hidden=front;
+  mat.children[1].hidden=!front;
+ });
+});
+all('.rowimg').forEach(btn=>btn.addEventListener('click',()=>{
+ const mat=btn.querySelector('.material').cloneNode(true);
+ const photo=mat.querySelector('img:not([hidden])');
+ zoomed.replaceChildren(mat);
+ zoomTitle.textContent=photo.alt;
+ detail.showModal();
+}));
+$('#closeDetail').addEventListener('click',()=>detail.close());
+zoomed.addEventListener('click',()=>detail.close());
+detail.addEventListener('click',event=>{if(event.target===detail)detail.close()});
+</script></body></html>

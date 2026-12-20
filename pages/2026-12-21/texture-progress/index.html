@@ -173,6 +173,16 @@ h1,h2{font-size:20pt}.after img,.newvalue{visibility:visible}
 }
 /* The three data sources and the choice made for each. */
 #baseline .paper{width:min(100%,120vh,1700px)}
+#baseline .paper-credit{margin-block:.5em .65em;line-height:1.48}
+#baseline .paper-authors{font-size:clamp(15px,1.18vw,21px);font-weight:500;color:#283d4c}
+#baseline .paper-authors span{white-space:nowrap}
+#baseline .paper-credit sup{font-size:.73em;line-height:0;font-weight:650;color:var(--blue)}
+#baseline .paper-authors sup{margin-left:.12em}
+#baseline .paper-affiliations{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15em 1.05em;margin-top:.1em;font-size:clamp(14px,1.04vw,18px);color:var(--muted)}
+#baseline .paper-affiliations sup{margin-right:.28em}
+#baseline .paper-affiliations a{white-space:nowrap}
+@media screen and (max-width:720px){#baseline .paper-affiliations{display:grid;gap:.2em;font-size:13px}}
+@media print{#baseline .paper-authors{font-size:11pt}#baseline .paper-affiliations{font-size:10pt}}
 .inputs-flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.3%;align-items:stretch;font-size:.94em}
 .assembly{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-content:start;background:transparent;border-top:1px solid #b7c3cc;padding:10px 0 0;gap:5px}
 .assembly:first-child,.assembly:nth-child(2){color:var(--ink)}
@@ -370,6 +380,10 @@ h1,h2{font-size:20pt}.after img,.newvalue{visibility:visible}
 
 <section id="baseline">
 <div><h2>AnimalLift 提供了可复用的体型和毛发基础</h2>
+<div class="paper-credit" role="group" aria-label="AnimalLift 论文作者及所属机构">
+<p class="paper-authors"><span>Chunyi Sun<sup>1</sup></span>, <span>Ruyi Zha<sup>1</sup></span>, <span>Weijian Deng<sup>1</sup></span>, <span>Junlin Han<sup>2</sup></span>, <span>Dylan Campbell<sup>1</sup></span>, <span>Stephen Gould<sup>1</sup></span></p>
+<p class="paper-affiliations"><span><sup>1</sup>澳大利亚国立大学（Australian National University）</span><span><sup>2</sup>牛津大学（University of Oxford）</span><a href="https://arxiv.org/html/2609.09513v1" target="_blank" rel="noopener" aria-label="查看 AnimalLift 论文及作者署名">SIGGRAPH Asia 2026</a></p>
+</div>
 <p class="lead">AnimalLift 从一张照片重建三维动物。训练时，每张图片都配有对应的三维网格、UV 贴图和毛发数据。</p></div>
 <figure class="paper"><img src="assets/figure-09-37d9009d.png" alt="AnimalLift 论文中的狼：单张照片、三维网格、展开贴图、毛发图和带毛重建结果"><figcaption>图源　<a href="https://github.com/Chuny1/AnimalLift" target="_blank" rel="noopener">AnimalLift 项目原图</a>　·　<a href="https://arxiv.org/html/2609.09513v1#S3" target="_blank" rel="noopener">论文第 3 节 · 数据制作</a></figcaption></figure>
 

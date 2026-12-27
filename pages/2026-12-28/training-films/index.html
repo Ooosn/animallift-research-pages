@@ -22,11 +22,15 @@ section{height:calc(var(--vh) - var(--top) - 1px);min-height:420px;padding:2.4vh
 img,video{display:block;min-width:0;min-height:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 video{filter:brightness(1.025)}
 :fullscreen{background:#fff;cursor:zoom-out}
-.steps{flex:1;min-height:0;display:grid;grid-template-columns:1fr 4.4vw 1fr 4.4vw 1fr 4.4vw 1fr 4.4vw 1fr 4.4vw 1fr;grid-template-rows:auto auto repeat(3,minmax(0,1fr));column-gap:.2vw;row-gap:1.2vh}
-.step{border-bottom:3px solid var(--blue);color:var(--blue);font-weight:650;font-size:1.15em;text-align:center;padding-bottom:.25em}
-.name{align-self:center;text-align:center;font-weight:620}
-.op{align-self:center;justify-self:center;text-align:center;white-space:nowrap;color:var(--blue);font-weight:600;font-size:.78em;line-height:1.3}
-.op svg{display:block;width:4vw;height:1.2em;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#input{justify-content:center}
+.steps{display:grid;grid-template-columns:3.05fr 1.2fr 1.2fr;gap:1.1vw;height:100%;max-height:62vw}
+.step{min-height:0;display:grid;grid-template-rows:auto auto repeat(3,minmax(0,1fr));gap:1.2vh 0;padding:1.8vh .7vw;background:#f2f5f7;border-radius:14px;text-align:center}
+.step:first-child{grid-template-columns:1fr 1fr 1fr;column-gap:1.4vw}
+.step h2{grid-column:1/-1;margin:0;font-size:1.35em;line-height:1.2;font-weight:650;color:var(--blue)}
+.step p{margin:0;min-height:2.7em;display:flex;flex-direction:column;justify-content:center;white-space:nowrap;font-size:.88em;line-height:1.4}
+.step p b{font-weight:650}
+.step img,.step video{mix-blend-mode:multiply}
+.step .photo{mix-blend-mode:normal;width:min(100%,24vh*4/3);height:auto;max-height:100%;aspect-ratio:4/3;object-fit:cover;place-self:center;border-radius:8px}
 .fig{flex:0 0 37vh;min-height:0}
 .row{flex:1 1 0;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1vw}
 #flow .row{grid-auto-flow:row;grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:1vh 1vw}
@@ -47,10 +51,10 @@ video{filter:brightness(1.025)}
 <script>
 const $=i=>document.getElementById(i),PETS=['border_collie','red_panda','siamese'];
 const im=(k,a)=>`<img src="assets/${k}_${a}.jpg" alt="">`,mv=(k,a)=>`<video src="assets/${k}_${a}.mp4" poster="assets/${k}_${a}.jpg"></video>`;
-const op=t=>`<div class="op">${t}<svg viewBox="0 0 90 20"><path d="M3 10h83M79 4l7 6-7 6"/></svg></div>`,nm=t=>`<div class="name">${t}</div>`;
-$('steps').innerHTML='<div class="step" style="grid-column:1/6">1</div><div class="step" style="grid-column:7">2</div><div class="step" style="grid-column:9/12">3</div>'
- +'<div style="grid-row:2;grid-column:1" class="name">用户输入</div>'+op('GPT Image')+nm('无毛图')+op('Hunyuan3D')+nm('无毛 Mesh')+op('+ 用户输入<br>GPT Image')+nm('带毛图')+op('投影到 Mesh')+nm('引导视频')+op('+ 带毛图<br>MiniMax-H3<br>SolarRenderer<br>LoRA')+nm('多视角')
- +PETS.map(a=>[im('photo',a),im('body',a),mv('mesh',a),im('furred',a),mv('guide',a),mv('turn',a)].join('<i></i>')).join('');
+const im1=a=>im('photo',a).replace('<img','<img class="photo"');
+$('steps').innerHTML='<div class="step"><h2>1　无毛 Mesh</h2><p><b>用户输入</b></p><p><b>无毛图</b>GPT Image 2.6</p><p><b>Mesh</b>Hunyuan3D</p>'+PETS.map(a=>im1(a)+im('body',a)+mv('mesh',a)).join('')+'</div>'
+ +'<div class="step"><h2>2　带毛图</h2><p><b>Mesh 渲染 + 用户输入</b>GPT Image 2.6</p>'+PETS.map(a=>im('furred',a)).join('')+'</div>'
+ +'<div class="step"><h2>3　多视角</h2><p><b>Mesh 渲染 + 带毛图</b>MiniMax-H3 + SolarRenderer LoRA</p>'+PETS.map(a=>mv('turn',a)).join('')+'</div>';
 $('flows').innerHTML=PETS.map(a=>mv('turn',a)).join('')+PETS.map(a=>mv('flow',a)).join('');
 const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('header a')];
 let now=0,paused=false,late=0;

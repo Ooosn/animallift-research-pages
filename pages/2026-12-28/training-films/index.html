@@ -47,7 +47,7 @@ const $=i=>document.getElementById(i),PETS=['border_collie','red_panda','siamese
 const im=(k,a)=>`<img src="assets/${k}_${a}.jpg" alt="">`,mv=(k,a)=>`<video src="assets/${k}_${a}.mp4" poster="assets/${k}_${a}.jpg"></video>`;
 const op=t=>`<div class="op">${t}<svg viewBox="0 0 90 20"><path d="M3 10h83M79 4l7 6-7 6"/></svg></div>`,nm=t=>`<div class="name">${t}</div>`;
 $('steps').innerHTML='<div class="step" style="grid-column:1/6">1</div><div class="step" style="grid-column:7">2</div><div class="step" style="grid-column:9/12">3</div>'
- +'<div style="grid-row:2;grid-column:1" class="name">用户输入</div>'+op('GPT Image')+nm('无毛图')+op('Hunyuan3D')+nm('无毛 Mesh')+op('GPT Image')+nm('带毛图')+op('投影到 Mesh')+nm('引导视频')+op('+ 带毛图<br>MiniMax-H3<br>SolarRenderer<br>LoRA')+nm('多视角')
+ +'<div style="grid-row:2;grid-column:1" class="name">用户输入</div>'+op('GPT Image')+nm('无毛图')+op('Hunyuan3D')+nm('无毛 Mesh')+op('+ 用户输入<br>GPT Image')+nm('带毛图')+op('投影到 Mesh')+nm('引导视频')+op('+ 带毛图<br>MiniMax-H3<br>SolarRenderer<br>LoRA')+nm('多视角')
  +PETS.map(a=>[im('photo',a),im('body',a),mv('mesh',a),im('furred',a),mv('guide',a),mv('turn',a)].join('<i></i>')).join('');
 $('flows').innerHTML=PETS.map(a=>mv('turn',a)).join('')+PETS.map(a=>mv('flow',a)).join('');
 const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('header a')];

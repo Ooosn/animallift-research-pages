@@ -142,11 +142,12 @@ for(const s of sections){
   if(s.querySelector('[data-pet]')){
     const box=s.querySelector('[data-pet]'),media=[...s.querySelectorAll('[data-src]')],vids=media.filter(e=>e.tagName==='VIDEO');
     let on=false,paused=false;
-    const go=()=>{if(on&&!paused)vids.forEach(v=>v.play().catch(()=>{}))},again=()=>{vids.forEach(v=>{v.pause();v.currentTime=0});go()};
+    const go=()=>{if(on&&!paused&&vids.every(v=>v.readyState>3))vids.forEach(v=>v.play().catch(()=>{}))},again=()=>{vids.forEach(v=>{v.pause();v.currentTime=0});go()};
     box.innerHTML=PETS.map(p=>'<button>'+p[1]+'</button>').join('');
     const btns=[...box.children];btns.forEach((b,i)=>b.onclick=()=>{pet(i);paused=false;go()});
     media.forEach(e=>e.onclick=()=>full(e));
     if(vids[0])vids[0].onended=again;
+    vids.forEach(v=>v.oncanplaythrough=()=>{if(vids.every(w=>w.paused))go()});
     steps.push({s,btns,media});
     pages.push({restart(){on=true;paused=false;again()},stop(){on=false;vids.forEach(v=>v.pause())},toggle(){paused=!paused;paused?vids.forEach(v=>v.pause()):go()}});
     continue;

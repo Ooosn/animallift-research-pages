@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>AnimalLift · 三维宠物的眼睛、体型与花纹遗传</title>
+<style>
+:root{--ink:#18242e;--muted:#526372;--rule:#d9e1e6;--blue:#175888;--base:#f0f4f6;--soft:#e5eff6;--dark:#283136;--vh:100vh;--top:clamp(52px,6.9vh,70px);--bot:clamp(46px,6.5vh,65px);--size:clamp(15px,1.19vw,21px);--gap:clamp(12px,2.3vh,27px)}
+@supports (height:100dvh){:root{--vh:100dvh}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font:var(--size)/1.58 "Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-size:clamp(28px,min(2.68vw,4.5vh),45px);line-height:1.34;font-weight:650;letter-spacing:-.037em;text-wrap:balance}
+h1 b,h2 b{font-weight:660;color:var(--blue)}
+strong{font-weight:650}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+a{text-decoration:none}
+button{border:0;background:none;cursor:pointer;padding:0;line-height:1.25}
+button:hover,a:hover{color:var(--blue)}
+button:disabled{opacity:.26;cursor:default}
+:focus-visible{outline:3px solid #2681c9;outline-offset:4px}
+button svg{width:1.2em;height:1.2em;vertical-align:middle;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.65}
+[hidden]{display:none!important}
+.wrap{width:min(91.5%,1540px);margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+header .wrap,footer .wrap,.spread,.bar,.tools,.controls,.inline,.seg,.navbtn,.switch,.dots{display:flex;align-items:center}
+header .wrap,footer .wrap,.spread,.bar{justify-content:space-between;gap:16px}
+header .wrap{height:var(--top)}
+.brand{font-size:1.09em;font-weight:680;letter-spacing:-.035em;margin-right:clamp(8px,1.65vw,30px);display:inline-flex;align-items:center;gap:.6em;white-space:nowrap}
+.brand svg{height:1.48em;width:1.48em}
+nav{display:flex;align-self:stretch;flex:1;gap:clamp(16px,2.38vw,44px);font-size:.92em;white-space:nowrap}
+nav a{display:flex;align-items:center;position:relative;color:var(--muted);font-weight:500}
+nav a[aria-current]{color:var(--blue);font-weight:650}
+nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.tools,.controls,.inline,.dots{gap:.9em}
+.tools{color:var(--muted);font-size:.82em;white-space:nowrap}
+.inline{gap:.45em;align-self:center}
+.inline.link{font-size:.92em;color:var(--blue);font-weight:560}
+main section{height:calc(var(--vh) - var(--top) - var(--bot) - 2px);min-height:550px;padding:clamp(22px,4vh,56px) 0 clamp(13px,2.7vh,33px);display:flex;flex-direction:column;gap:var(--gap)}
+.lead{font-size:clamp(16px,1.37vw,23px);margin-top:.43em;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.lead strong{color:var(--ink)}
+.lead .minor{margin-left:.5em}
+.headline{flex:0 0 auto}
+.brow{color:var(--blue);font-size:.86em;line-height:1.4;font-weight:600;letter-spacing:.045em;display:flex;gap:12px;align-items:center}
+.brow::before{content:"";background:var(--blue);height:2px;width:1.6em}
+.bar{flex:0 0 auto;flex-wrap:wrap;gap:9px}
+.bar .cap{font-size:.94em;font-weight:560}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--base);padding:4px;border-radius:9px;gap:2px}
+.seg button{padding:.48em .9em;border-radius:6px;font-size:.87em;color:var(--muted);font-weight:510;white-space:nowrap}
+.seg button:hover{background:#e3ebf0}
+.seg button[aria-pressed="true"]{color:var(--blue);background:#fff;box-shadow:0 1px 4px #122d491a;font-weight:650}
+.tools button:hover,.inline.link:hover{color:#0a385a}
+.tools button{padding:7px 0}
+.micro{font-size:.83em;line-height:1.45;color:var(--muted)}
+.stage{flex:1 1 0;min-height:0}
+.photo{display:block;width:100%;height:100%;min-height:0;position:relative;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:contain}
+button.photo{cursor:zoom-in}
+figure figcaption,.caption{font-weight:570;font-size:1em}
+.meta{color:var(--muted);font-weight:400;font-size:.86em}
+.k{font-size:.83em;font-weight:560;color:var(--muted);margin-right:.7em}
+.em{color:var(--blue)}
+footer{border-top:1px solid var(--rule);background:white}
+footer .wrap{height:var(--bot);color:var(--muted);font-size:.81em}
+.slidecount{display:flex;align-items:center;gap:.6em}
+.slidecount b{color:var(--blue);font-size:1.2em}
+.navbtn{height:2.2em;min-width:2.2em;justify-content:center;gap:.3em;font-weight:560}
+.navbtn+button{margin-left:1em}
+.navbtn svg{width:1.38em;height:1.38em}
+footer .inline{gap:1em}
+.rule{height:3px;width:clamp(68px,9vw,180px);display:block;background:#e3e9ec;margin-left:.55em;border-radius:2px}
+.rule span{display:block;background:var(--blue);height:100%;border-radius:inherit}
+#footnote{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kin{display:grid;grid-template-columns:minmax(0,1fr) 4% minmax(0,1fr) 5% minmax(0,1.22fr);align-items:center}
+.kin figure{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:1.5vh}
+.kin figure button{height:80%;display:flex;justify-content:center;align-items:flex-end}
+.kin figure:last-child button{height:97%}
+.kin img{object-position:center bottom}
+.kin figcaption{text-align:center;line-height:1.4;border-top:1px solid var(--rule);padding-top:.7em;white-space:nowrap}
+.kin figure:last-child figcaption{border-color:#abc8dc}
+.kin .sign{text-align:center;color:#7594ab;font-size:clamp(30px,3.4vw,64px);font-weight:300}
+.kin .sign svg{height:1.2em;width:100%;fill:none;stroke:#6c91a9;stroke-width:1.55}
+.kin.full figure button,.kin.full figure:last-child button{height:100%}
+.kin.full .photo img{object-position:center center}
+.kin.full figure{justify-content:center}
+.kin.full{align-self:center;width:100%;max-height:45vw;margin:auto 0}
+.kin .plate{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.brief{display:flex;align-items:center;gap:1em}
+.stat{font-size:.89em;color:var(--blue);font-weight:550}
+.note{font-size:.9em;line-height:1.55;color:var(--muted)}
+.note b{color:var(--ink);font-weight:610}
+.eyegrid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,3.3vw,68px)}
+.eyehero{position:relative;border-radius:12px;background:var(--dark);min-height:0;overflow:hidden}
+.eyehero .photo img{object-position:center bottom}
+.flag{position:absolute;top:13px;left:15px;background:#192127bb;color:white;border:1px solid #ffffff29;border-radius:5px;padding:.28em .6em;font-size:.78em;pointer-events:none}
+.eyeopts{display:grid;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(6px,1.5vh,18px)}
+.pick{display:grid;grid-template-columns:28% 72%;align-items:center;height:100%;padding:clamp(6px,1.05vh,12px) clamp(8px,1.18vw,20px);background:#f4f6f7;border-radius:10px;text-align:left;min-height:0;border:2px solid transparent}
+.pick[aria-pressed="true"]{background:#eef6fc;border-color:#3974a3}
+.pick .label{padding-right:4px;line-height:1.58;display:flex;flex-direction:column}
+.pick .label b{font-weight:620;color:var(--ink)}
+.pick[aria-pressed="true"] .label b{color:var(--blue)}
+.pick img{height:100%;width:100%;min-height:0;object-fit:cover;object-position:center;border-radius:5px}
+.eyeopts.atlas .pick img{object-fit:contain;background:#1f2226}
+.eyeopts .visual{height:100%;min-height:0;display:block}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.5vw,22px);min-height:0}
+.shot{position:relative;border-radius:11px;background:var(--dark);overflow:hidden;min-height:0}
+.shot .flag{color:#fff}
+.rangebar{display:flex;align-items:center;gap:1.1em;margin:0 auto;width:min(850px,90%);padding:0 0 .1em}
+.rangebar span{font-size:.88em;font-weight:550;white-space:nowrap}
+input[type=range]{cursor:ew-resize;flex:1;min-width:0;height:24px;accent-color:var(--blue);margin:0;outline-offset:5px;touch-action:pan-y}
+#editval{display:inline-block;min-width:3.3em;font-weight:650;font-size:1.1em;text-align:center;color:var(--blue)}
+#reset{font-size:.87em;color:var(--muted);white-space:nowrap}
+.proclayout{display:grid;grid-template-columns:1fr .71fr 1fr;align-items:stretch;min-height:0;gap:clamp(13px,2.4vw,48px)}
+.panimals{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;min-height:0}
+.panimals figure{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-height:0}
+.panimals .photo{background:#f1f4f6;border-radius:9px;flex:1}
+.panimals img{padding:4px}
+.panimals .caption{text-align:center;font-size:.9em;line-height:1.3}
+.rec{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(11px,2vh,25px)}
+.rec h3{font-size:clamp(20px,1.7vw,33px);line-height:1.45;font-weight:640;letter-spacing:-.025em}
+.rec p{color:var(--muted);line-height:1.75;font-size:1em}
+.rec .diagram{height:14px;width:100%;margin-top:5px;display:block;overflow:visible}
+.rec .sub{color:var(--blue);font-size:.85em;font-weight:590}
+.rec .nextseed{border:1px solid #b9d1e3;border-radius:7px;font-size:.86em;color:var(--blue);padding:.52em .85em}
+.rec .nextseed:hover{background:var(--soft)}
+.mix{display:grid;grid-template-columns:1fr 5.5% .95fr;min-height:0;align-items:center}
+.pairset{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0;height:100%;align-items:center}
+.mix figure{display:flex;flex-direction:column;align-items:stretch;min-height:0;height:100%;justify-content:center;gap:9px}
+.mix figcaption{font-size:.94em;text-align:center;line-height:1.4}
+.mix .photo{background:#283136;border-radius:9px;max-height:22vw;flex:1}
+.mix .uv img{padding:6px}
+.mix .kinarrow{display:flex;justify-content:center;align-items:center;padding:0 12px 32px}
+.kinarrow svg{width:100%;height:46px;fill:none;stroke:#7199af;stroke-width:1.9}
+.mix .resultpair{display:grid;grid-template-columns:.97fr 1.14fr;height:100%;min-height:0;gap:12px;align-items:center}
+.mstack{display:flex;flex-direction:column;gap:4px;flex:1;max-height:22vw;min-height:0;background:#283136;border-radius:9px;overflow:hidden}
+.mstack .photo{flex:1;height:0;border-radius:0;max-height:none}
+.mstack .photo:last-child{flex:1.27}
+.mstack .photo img{object-fit:contain}
+.example-name{font-size:1em;line-height:1.45;font-weight:590}
+#gen .controls{gap:.7em}
+.dots{gap:7px}
+.dots button{border:0;width:10px;height:10px;padding:0;border-radius:50%;background:#d1dbe1}
+.dots button[aria-pressed=true]{background:var(--blue)}
+.turn{border-radius:50%;border:1px solid #c9d6df;color:var(--blue);width:2.05em;height:2.05em;display:inline-flex;align-items:center;justify-content:center}
+.turn:hover{background:var(--soft)}
+.turn svg{width:1em;height:1em}
+#gen .spread{flex-wrap:wrap;gap:.7em}
+#gen .note{font-size:.87em}
+dialog{margin:auto;border:0;padding:0;color:#fff;border-radius:10px;background:#222c32;max-width:96vw;max-height:94vh;overflow:hidden}
+dialog::backdrop{background:#0e1922c9}
+dialog .spread{padding:10px 16px;color:#e7edf0;font-size:.88em;background:#18232b}
+dialog img{display:block;max-width:94vw;max-height:calc(92vh - 56px);max-height:calc(92dvh - 56px);object-fit:contain;width:auto;height:auto;min-width:min(64vw,860px);cursor:zoom-out}
+dialog.light img{background:#f0f3f4}
+#close{color:white;padding:4px}
+#close svg{width:1.3em;height:1.3em}
+@media(min-width:1800px){.mix .photo,.mstack{max-height:365px}.kin .plate img{max-height:630px}}
+@media(max-height:720px) and (min-width:901px){:root{--gap:12px;--top:49px;--bot:44px}main section{padding:15px 0 12px;min-height:470px}.headline h1,.headline h2{font-size:clamp(25px,4.4vh,32px)}.lead{font-size:16px}.panimals .caption{font-size:14px}.bar{gap:7px}.seg button{padding:.42em .82em} .mix .photo,.mstack{max-height:min(22vw,49vh)}}
+@media(max-width:1100px){.wrap{width:93%}.tools .hint{display:none}.seg button{padding:.5em .73em}.pick{grid-template-columns:30% 70%}.tools{gap:9px}.proclayout{grid-template-columns:1fr .68fr 1fr}.k{margin-right:5px}}
+@media(max-width:900px){
+:root{--top:51px;--gap:16px;--bot:48px}.brand{font-size:1em;margin-right:2px}.brand svg{display:none}nav{gap:16px;font-size:.86em}.tools span{display:none}.wrap{width:92%}main section{height:auto;min-height:calc(var(--vh) - var(--top) - var(--bot) - 2px);padding-top:22px;gap:18px}h1,h2{font-size:clamp(23px,3.6vw,30px)}
+.kin{min-height:35vw}.eyegrid{min-height:44vw;gap:.9em;grid-template-columns:1fr 1.05fr}.pick .label{font-size:.86em}.pick{padding:5px;grid-template-columns:34% 66%}.eyeopts{gap:6px}.twins{min-height:34vw}.proclayout{min-height:56vw;grid-template-columns:1fr .67fr 1fr}.mix{min-height:40vw}
+.rangebar{width:100%;gap:10px}.rangebar input{width:auto}.rangebar span{font-size:.8em}.stage{flex:1 0 auto}.kin .plate{flex:1 0 0}.kin .photo,.panimals .photo,.shot .photo,.mix .photo{min-height:0}
+.kin figure button,.kin figure:last-child button{height:auto;align-self:end}.kin img{height:auto}.kin .sign{font-size:29px}.panimals img,.shot img{height:auto;max-height:42vw;object-fit:contain}
+.kin.full{max-height:none}.mix figcaption{font-size:.83em}.mix .kinarrow{padding:0 6px 24px}.bar{gap:8px}
+}
+@media(max-width:680px){
+header .wrap{gap:10px}.brand{font-size:.92em;display:none}nav{gap:0;justify-content:space-between;font-size:.85em}.tools .inline{font-size:0}.tools svg{width:19px;height:19px}h1,h2{letter-spacing:-.03em}.lead{font-size:15px}.tools{gap:0}.seg button{font-size:13px;padding:.48em .72em}.seg{padding:3px}.note,.micro{font-size:13px}.bar .cap{font-size:.9em}.kin{display:grid;grid-template-columns:1fr 10% 1fr;grid-template-rows:auto auto;row-gap:16px;margin:0 auto;width:100%;max-width:460px;align-content:center}.kin figure{gap:4px}.kin .sign:nth-child(4){display:none}.kin figure:last-child{grid-column:1/-1;width:60%;justify-self:center}.kin.full figure:last-child{width:73%}.kin.full .photo img,.kin .photo img{height:auto}.kin figcaption{font-size:.9em;padding-top:7px}.kin .k{font-size:.9em}
+.eyegrid{grid-template-columns:1fr;grid-template-rows:auto auto}.eyehero{height:62vw;max-height:360px}.pick{grid-template-columns:32% 68%;height:20vw;max-height:106px}.pick img{object-fit:contain}.eyeopts .visual{overflow:hidden;border-radius:4px}.pick .label{font-size:14px}.flag{font-size:12px;top:8px;left:9px;padding:3px 6px}
+.twins{grid-template-columns:1fr;grid-template-rows:auto auto;gap:8px}.shot{display:flex;align-items:center;justify-content:center}.shot .photo{height:52vw;max-height:280px}.shot img{height:100%;max-height:none}.rangebar{width:100%;gap:8px}.rangebar span{display:none}#editval{min-width:46px}.rangebar #reset{padding:5px 3px}
+.proclayout{display:flex;flex-direction:column;gap:15px;justify-content:center}.panimals{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:9px}.panimals .photo{height:33vw;flex:auto}.panimals .photo img{height:100%}.rec{gap:4px}.rec .diagram,.rec .sub{display:none}.rec h3{font-size:17px}.rec p{font-size:14px;line-height:1.55}.rec .nextseed{margin-top:4px}.panimals .caption{font-size:13px}
+.mix{display:flex;flex-direction:column;align-items:stretch;gap:12px;justify-content:center}.mix .kinarrow{display:none}.pairset,.mix .resultpair{height:auto;grid-template-columns:1fr 1fr;gap:9px}.mix .photo,.mstack{max-height:none;height:43vw;min-height:0;flex:0 0 43vw}.mix figure{height:auto;gap:5px}.mstack .photo{flex:1;min-height:0}.mix .uv img{padding:3px}.example-name{font-size:.98em}.dots{gap:6px}.dots button{width:8px;height:8px}
+footer .wrap{font-size:12px;gap:10px}.rule{display:none}#footnote{font-size:11.5px}.navbtn{min-width:auto}.navbtn+button{margin:0}.navbtn span{display:none}.navbtn svg{height:1.7em;width:1.7em}#footnote{white-space:normal;text-align:center;line-height:1.2}.seg{gap:0}
+}
+@media(max-width:680px){
+.kin figure,.kin .plate,.kin .photo{height:auto;flex:none;min-height:0}
+.kin .plate{display:block;width:100%}
+.kin figure{justify-content:center;align-self:center}
+.kin .photo img{width:100%;height:auto;max-height:32vw}
+.kin figure:last-child .photo img{max-height:46vw}
+.kin figure:last-child .plate{align-self:center}
+.kin .sign{align-self:center;padding-bottom:1em}
+.kin.full figure:last-child .photo img{max-height:37vw}
+.chapter{display:block;letter-spacing:.015em;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:5px}
+.pick img{object-fit:cover}
+#kinNote{font-size:12.4px}
+.kin figcaption{font-size:12px}
+.kin .meta{display:none}
+}
+@media print{
+@page{size:landscape;margin:8mm}
+:root{--size:11pt}header,footer,.bar,.rangebar,.nextseed,.dots,.turn,.inline.link,dialog{display:none!important}
+main.wrap{width:100%}main section,main section[hidden]{display:flex!important;min-height:0;height:181mm;padding:4mm 0;break-after:page;gap:4mm}main section:last-child{break-after:auto}.stage{min-height:0}.headline h2,.headline h1{font-size:22pt}.lead{font-size:13pt}html,body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="#overview" aria-label="AnimalLift 组会首页">
+<svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><g stroke="#175888" stroke-width="1.7" stroke-linejoin="round"><path d="M4 9l6-4 6 8 6-8 6 4-2 14-10 5-10-5z"/><path d="M4 9l12 4 12-4M6 23l10-10 10 10M16 13v15"/></g></svg>AnimalLift</a>
+<nav aria-label="报告章节"><a href="#overview" aria-current="page">本周进展</a><a href="#eyes">眼睛</a><a href="#shape">体型编辑</a><a href="#sampling">条件采样</a><a href="#gen">双亲生图</a></nav>
+<div class="tools"><span class="hint">← → 切换章节</span><button class="inline" id="full" title="全屏 · F" aria-label="全屏"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M2 13v5h5M13 18h5v-5"/></svg><span>全屏</span></button></div>
+</div>
+</header>
+<main class="wrap">
+<section id="overview" aria-labelledby="overviewH">
+<div class="headline">
+<h1 id="overviewH">从 760 套外观到 <b>5,000 个三维个体</b></h1>
+<p class="lead">76 个品种，每种保留 1 个标准体型并编辑 9 个变体。用这 760 只亲本，合成了 4,240 只子代。</p>
+</div>
+<div class="bar">
+<div id="familySel" class="seg" role="group" aria-label="亲本组合"></div>
+<div id="familyView" class="seg" role="group" aria-label="带毛渲染视角"></div>
+</div>
+<div class="kin stage" id="portraits"></div>
+<p class="note" id="kinNote"></p>
+</section>
+<section id="eyes" aria-labelledby="eyeH" hidden>
+<div class="headline">
+<h2 id="eyeH">子代如何继承眼色和瞳孔形状</h2>
+<p class="lead">眼睑和眼周花纹留在主贴图上。虹膜和瞳孔用独立的 UV2 贴图，根据双亲参数生成，再加少量变化。</p>
+</div>
+<div class="bar">
+<div class="seg" id="eyeFamily" role="group" aria-label="眼睛示例"></div>
+<div class="seg" id="eyeMode" role="group" aria-label="眼睛展示方式"></div>
+</div>
+<div class="eyegrid stage">
+<div class="eyehero" id="eyeHero"></div>
+<div id="eyesList" class="eyeopts" role="group" aria-label="切换眼球材质"></div>
+</div>
+<p class="note"><b>固定子代的脸型和毛色</b>，点选三组眼睛，对比眼色和瞳孔宽窄。</p>
+</section>
+<section id="shape" aria-labelledby="shapeH" hidden>
+<div class="headline">
+<h2 id="shapeH">用 40 个参数编辑体型和五官</h2>
+<p class="lead">所有个体共用同一套拓扑和 UV。合成子代时，头、耳、躯干、四肢和尾巴分别继承双亲的形状，再做小幅联动调整。</p>
+</div>
+<div class="bar">
+<div class="seg" id="shapeFamily" role="group" aria-label="体型示例"></div>
+<div class="seg" id="shapeAttr" role="group" aria-label="编辑部位"></div>
+</div>
+<div class="twins stage">
+<div class="shot"><button type="button" class="photo" id="original" aria-label="放大标准体型"><img alt="标准体型"></button><span class="flag" id="shapeA">标准体型</span></div>
+<div class="shot"><button type="button" class="photo" id="modified" aria-label="放大调整后的体型"><img alt="调整后"></button><span class="flag" id="shapeB">调整后</span></div>
+</div>
+<div class="rangebar">
+<span id="lower"></span>
+<input type="range" id="level" min="0" max="10" step="1" value="9" aria-label="体型参数">
+<span id="higher"></span>
+<output for="level" id="editval"></output>
+<button type="button" id="reset">复位</button>
+</div>
+</section>
+<section id="sampling" aria-labelledby="sampleH" hidden>
+<div class="headline">
+<h2 id="sampleH"><span class="chapter">花纹遗传 Ⅰ　</span>按双亲的花纹类型采样</h2>
+<p class="lead">把身体花纹分成 16 类。双亲组合决定用哪种融合规则，再按概率抽取斑纹的位置和数量。</p>
+</div>
+<div class="bar">
+<div class="seg" id="patternType" role="group" aria-label="条件采样样本"></div>
+<div class="seg" id="patternView" role="group" aria-label="花纹渲染方式"></div>
+</div>
+<div class="proclayout stage">
+<div class="panimals" id="procParents"></div>
+<div class="rec" id="procRule"></div>
+<div class="panimals" id="procChildren"></div>
+</div>
+<p class="note">同一对亲本，两个随机种子。两张子代贴图都贴在父本网格上，只比较花纹。</p>
+</section>
+<section id="gen" aria-labelledby="genH" hidden>
+<div class="headline">
+<h2 id="genH"><span class="chapter">花纹遗传 Ⅱ　</span>用双亲贴图生成新花纹</h2>
+<p class="lead">生图模型参考双亲的 UV 贴图，保留五官和接缝位置，重新安排花色。持续生成中，预计组会时约 <strong>2,000</strong> 张。</p>
+</div>
+<div class="bar">
+<div class="controls">
+<button class="turn" aria-label="上一组生图" id="casePrev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg></button>
+<div class="example-name" id="caseName"></div>
+<button class="turn" aria-label="下一组生图" id="caseNext"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+</div>
+<div class="seg" id="genMode" role="group" aria-label="双亲与子代对照方式"></div>
+</div>
+<div class="mix stage" id="genFamily"></div>
+<div class="spread"><p class="note" id="genNote"></p><div class="dots" id="caseDots" role="group" aria-label="生图示例"></div></div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div class="slidecount"><b id="num">01</b><span>/</span><span>05</span><span class="rule"><span id="fill"></span></span></div>
+<span id="footnote"></span>
+<div class="inline">
+<button id="back" class="navbtn" aria-label="上一节"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg><span>上一节</span></button>
+<button id="forward" class="navbtn" aria-label="下一节"><span>下一节</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+</div>
+</div>
+</footer>
+<dialog id="zoom" aria-label="大图预览"><div class="spread"><span id="zoomCap"></span><button id="close" aria-label="关闭"><svg viewBox="0 0 20 20"><path d="M4 4l12 12m0-12L4 16"/></svg></button></div><img id="zoomPic" alt="大图"></dialog>
+<script>
+'use strict';
+const data={"families":[{"animals":[{"title":"边境牧羊犬","short":"黑三色","id":"51-03","face":"family-51-03-face","body":"family-51-03-body"},{"title":"松狮犬","short":"浅肉桂","id":"32-08","face":"family-32-08-face","body":"family-32-08-body"},{"title":"边境牧羊犬 × 松狮犬","short":"","id":"F1_51-03_6","face":"family-F1_51-03_6-face","body":"family-F1_51-03_6-body"}],"bias":{"trunk":49,"head":44,"ear":57,"front":36,"hind":55,"tail":27}},{"animals":[{"title":"孟加拉猫","short":"黑银开口玫瑰斑","id":"08-03","face":"family-08-03-face","body":"family-08-03-body"},{"title":"孟加拉猫","short":"蓝色斑点","id":"08-10","face":"family-08-10-face","body":"family-08-10-body"},{"title":"孟加拉猫","short":"","id":"F1_08-03_5","face":"family-F1_08-03_5-face","body":"family-F1_08-03_5-body"}],"bias":{"trunk":35,"head":27,"ear":19,"front":21,"hind":45,"tail":19}}],"eyes":[{"items":[{"id":"11-05","label":"暹罗猫","prefix":"eyes-0-0","ratio":0.6,"plate":"eyes-0-0-atlas"},{"id":"71-07","label":"狸花猫","prefix":"eyes-0-1","ratio":0.45,"plate":"eyes-0-1-atlas"},{"id":"F1_11-05_4","label":"暹罗猫 × 狸花猫","prefix":"eyes-0-2","ratio":0.54,"plate":"eyes-0-2-atlas"}],"weight":57},{"items":[{"id":"06-08","label":"哈士奇","prefix":"eyes-1-0","ratio":0.99,"plate":"eyes-1-0-atlas"},{"id":"01-04","label":"金毛寻回犬","prefix":"eyes-1-1","ratio":0.98,"plate":"eyes-1-1-atlas"},{"id":"F1_06-08_6","label":"哈士奇 × 金毛寻回犬","prefix":"eyes-1-2","ratio":0.98,"plate":"eyes-1-2-atlas"}],"weight":30},{"items":[{"id":"59-06","label":"塞尔凯克卷毛猫","prefix":"eyes-2-0","ratio":0.47,"plate":"eyes-2-0-atlas"},{"id":"59-04","label":"塞尔凯克卷毛猫","prefix":"eyes-2-1","ratio":0.66,"plate":"eyes-2-1-atlas"},{"id":"F1_59-06_1","label":"塞尔凯克卷毛猫","prefix":"eyes-2-2","ratio":0.62,"plate":"eyes-2-2-atlas"}],"weight":68}],"shapes":[{"breed":"边境牧羊犬","id":"51-01","edits":[{"label":"四肢长度","attr":["fore_leg_length","hind_leg_length"],"values":[-25,-20,-15,-10,-5,0,5,10,15,20,25],"prefix":"edit-0-0-","unit":"%"},{"label":"躯干长度","attr":["trunk_length"],"values":[-15,-12,-9,-6,-3,0,3,6,9,12,15],"prefix":"edit-0-1-","unit":"%"},{"label":"口鼻长度","attr":["muzzle_length"],"values":[-20,-16,-12,-8,-4,0,4,8,12,16,20],"prefix":"edit-0-2-","unit":"%"},{"label":"眼睛大小","attr":["eye_size"],"values":[-25,-20,-15,-10,-5,0,5,10,15,20,25],"prefix":"edit-0-3-","unit":"%"}]},{"breed":"孟加拉猫","id":"08-01","edits":[{"label":"四肢长度","attr":["fore_leg_length","hind_leg_length"],"values":[-25,-20,-15,-10,-5,0,5,10,15,20,25],"prefix":"edit-1-0-","unit":"%"},{"label":"躯干长度","attr":["trunk_length"],"values":[-15,-12,-9,-6,-3,0,3,6,9,12,15],"prefix":"edit-1-1-","unit":"%"},{"label":"口鼻长度","attr":["muzzle_length"],"values":[-20,-16,-12,-8,-4,0,4,8,12,16,20],"prefix":"edit-1-2-","unit":"%"},{"label":"眼睛大小","attr":["eye_size"],"values":[-25,-20,-15,-10,-5,0,5,10,15,20,25],"prefix":"edit-1-3-","unit":"%"}]}],"procedural":[{"label":"惠比特犬","note":"躯干和腿上的斑块分别抽样，虎斑只长在有色区域。","types":["虎斑","大色块"],"parents":[{"name":"惠比特犬","fur":"proc-parents-27-03-fur","mesh":"proc-parents-27-03-mesh"},{"name":"惠比特犬","fur":"proc-parents-27-07-fur","mesh":"proc-parents-27-07-mesh"}],"offspring":[{"seed":8801,"fur":"proc-children-W1-8801-fur","mesh":"proc-children-W1-8801-mesh"},{"seed":8780,"fur":"proc-children-A3-8780-fur","mesh":"proc-children-A3-8780-mesh"},{"seed":8808,"fur":"proc-children-W3-8808-fur","mesh":"proc-children-W3-8808-mesh"},{"seed":8812,"fur":"proc-children-W3-8812-fur","mesh":"proc-children-W3-8812-mesh"},{"seed":3335,"fur":"proc-children-A3-3335-fur","mesh":"proc-children-A3-3335-mesh"},{"seed":8802,"fur":"proc-children-W1-8802-fur","mesh":"proc-children-W1-8802-mesh"},{"seed":8803,"fur":"proc-children-W2-8803-fur","mesh":"proc-children-W2-8803-mesh"},{"seed":8805,"fur":"proc-children-W2-8805-fur","mesh":"proc-children-W2-8805-mesh"}]},{"label":"玫瑰斑","note":"沿斑点轮廓整块取舍，保留深色外圈和浅色中心。","types":["玫瑰斑","玫瑰斑"],"parents":[{"name":"亚洲金猫","fur":"proc-parents-55-05-fur","mesh":"proc-parents-55-05-mesh"},{"name":"孟加拉猫","fur":"proc-parents-08-06-fur","mesh":"proc-parents-08-06-mesh"}],"offspring":[{"seed":3820,"fur":"proc-children-A8-3820-fur","mesh":"proc-children-A8-3820-mesh"},{"seed":9225,"fur":"proc-children-A8-9225-fur","mesh":"proc-children-A8-9225-mesh"}]},{"label":"条纹与斑点","note":"在条纹与斑点相遇的边缘，局部调整两侧纹路的方向。","types":["条纹","玫瑰斑"],"parents":[{"name":"狸花猫","fur":"proc-parents-71-08-fur","mesh":"proc-parents-71-08-mesh"},{"name":"孟加拉猫","fur":"proc-parents-08-01-fur","mesh":"proc-parents-08-01-mesh"}],"offspring":[{"seed":1234,"fur":"proc-children-stripes-1234-fur","mesh":"proc-children-stripes-1234-mesh"},{"seed":55685,"fur":"proc-children-stripes-55685-fur","mesh":"proc-children-stripes-55685-mesh"}]},{"label":"陨石纹","note":"先划出白斑的范围，再在有色区域里分配深浅斑块。","types":["陨石","陨石"],"parents":[{"name":"边境牧羊犬","fur":"proc-parents-51-06-fur","mesh":"proc-parents-51-06-mesh"},{"name":"澳大利亚牧羊犬","fur":"proc-parents-37-07-fur","mesh":"proc-parents-37-07-mesh"}],"offspring":[{"seed":6119,"fur":"proc-children-merle-6119-fur","mesh":"proc-children-merle-6119-mesh"},{"seed":31406,"fur":"proc-children-merle-31406-fur","mesh":"proc-children-merle-31406-mesh"}]},{"label":"三花","note":"分开处理白斑与黑橘色区，让三种毛色都有清楚的边界。","types":["三花","三花"],"parents":[{"name":"波斯猫","fur":"proc-parents-05-09-fur","mesh":"proc-parents-05-09-mesh"},{"name":"拉波卷毛猫","fur":"proc-parents-65-06-fur","mesh":"proc-parents-65-06-mesh"}],"offspring":[{"seed":608,"fur":"proc-children-calico-608-fur","mesh":"proc-children-calico-608-mesh"},{"seed":2917,"fur":"proc-children-calico-2917-fur","mesh":"proc-children-calico-2917-mesh"}]},{"label":"比格犬","note":"分别取样鞍背、白斑和细点，改变斑点在白毛中的分布。","types":["鞍背","白底细斑"],"parents":[{"name":"比格犬","fur":"proc-parents-36-06-fur","mesh":"proc-parents-36-06-mesh"},{"name":"比格犬","fur":"proc-parents-36-07-fur","mesh":"proc-parents-36-07-mesh"}],"offspring":[{"seed":841,"fur":"proc-children-beagle_layer-841-fur","mesh":"proc-children-beagle_layer-841-mesh"},{"seed":36372,"fur":"proc-children-beagle_layer-36372-fur","mesh":"proc-children-beagle_layer-36372-mesh"}]}],"gen":[{"id":"R2AI-1009","label":"F","a":{"name":"挪威森林猫","uv":"parent-R2AI-1009-0","body":"parent-66-07-side","face":"parent-66-07-front"},"b":{"name":"南非薮猫","uv":"parent-R2AI-1009-1","body":"parent-57-03-side","face":"parent-57-03-front"},"uv":"result-R2AI-1009","face":"face-R2AI-1009","body":"side-R2AI-1009"},{"id":"R2AI-1001","label":"G","a":{"name":"缅因猫","uv":"parent-R2AI-1001-0","body":"parent-72-08-side","face":"parent-72-08-front"},"b":{"name":"孟加拉猫","uv":"parent-R2AI-1001-1","body":"parent-08-04-side","face":"parent-08-04-front"},"uv":"result-R2AI-1001","face":"face-R2AI-1001","body":"side-R2AI-1001"},{"id":"R2AI-0648","label":"G","a":{"name":"孟加拉猫","uv":"parent-R2AI-0648-0","body":"parent-08-01-side","face":"parent-08-01-front"},"b":{"name":"孟加拉猫","uv":"parent-R2AI-0648-1","body":"parent-08-10-side","face":"parent-08-10-front"},"uv":"result-R2AI-0648","face":"face-R2AI-0648","body":"side-R2AI-0648"},{"id":"R2AI-0564","label":"F","a":{"name":"德文卷毛猫","uv":"parent-R2AI-0564-0","body":"parent-63-05-side","face":"parent-63-05-front"},"b":{"name":"德文卷毛猫","uv":"parent-R2AI-0564-1","body":"parent-63-07-side","face":"parent-63-07-front"},"uv":"result-R2AI-0564","face":"face-R2AI-0564","body":"side-R2AI-0564"},{"id":"R2AI-1025","label":"F","a":{"name":"萨摩耶犬","uv":"parent-R2AI-1025-0","body":"parent-48-02-side","face":"parent-48-02-front"},"b":{"name":"边境牧羊犬","uv":"parent-R2AI-1025-1","body":"parent-51-03-side","face":"parent-51-03-front"},"uv":"result-R2AI-1025","face":"face-R2AI-1025","body":"side-R2AI-1025"},{"id":"R2AI-0989","label":"G","a":{"name":"大丹犬","uv":"parent-R2AI-0989-0","body":"parent-22-01-side","face":"parent-22-01-front"},"b":{"name":"大丹犬","uv":"parent-R2AI-0989-1","body":"parent-22-05-side","face":"parent-22-05-front"},"uv":"result-R2AI-0989","face":"face-R2AI-0989","body":"side-R2AI-0989"},{"id":"R2AI-0552","label":"F","a":{"name":"惠比特犬","uv":"parent-R2AI-0552-0","body":"parent-27-09-side","face":"parent-27-09-front"},"b":{"name":"澳大利亚牧羊犬","uv":"parent-R2AI-0552-1","body":"parent-37-07-side","face":"parent-37-07-front"},"uv":"result-R2AI-0552","face":"face-R2AI-0552","body":"side-R2AI-0552"},{"id":"R2AI-0654","label":"G","a":{"name":"比格犬","uv":"parent-R2AI-0654-0","body":"parent-36-06-side","face":"parent-36-06-front"},"b":{"name":"圣伯纳犬","uv":"parent-R2AI-0654-1","body":"parent-21-10-side","face":"parent-21-10-front"},"uv":"result-R2AI-0654","face":"face-R2AI-0654","body":"side-R2AI-0654"}]};
+const localAssets=null;
+const $=id=>document.getElementById(id);
+const list=[...document.querySelectorAll('main section')],nav=[...document.querySelectorAll('nav a')];
+const asset=k=>localAssets?localAssets[k]:'assets/'+k+'.webp';
+const fmt=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const forward='<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M3 15h40m-11-10 11 10-11 10"/></svg>';
+const labels=['AnimalLift　·　2026.12.28','眼球材质对照','同机位 · 同贴图','16 类身体花纹 · 11 种融合规则','生成贴图 · 父本网格预览'];
+let page=0;
+function img(k,alt,cls='',light=false){
+    return '<button type="button" data-zoom="'+k+'" data-light="'+(light?1:0)+'" class="photo '+cls+'" aria-label="放大'+esc(alt)+'"><img src="'+asset(k)+'" alt="'+esc(alt)+'" draggable="false"></button>';
+}
+function options(id,values,idx,onchange){
+    const el=$(id);el.innerHTML=values.map((v,i)=>'<button type="button" aria-pressed="'+(i===idx)+'">'+esc(v)+'</button>').join('');
+    [...el.children].forEach((bt,i)=>{bt.onclick=()=>{
+        if(bt.getAttribute('aria-pressed')==='true')return;
+        [...el.children].forEach((q,j)=>q.setAttribute('aria-pressed',i===j));
+        onchange(i);
+    }});
+}
+function inspect(k,caption,light){
+    $('zoomPic').src=asset(k);$('zoomPic').alt=caption;$('zoomCap').textContent=caption;
+    $('zoom').classList.toggle('light',!!light);
+    $('zoom').showModal();
+}
+document.addEventListener('click',ev=>{
+    const q=ev.target.closest('button[data-zoom]');
+    if(q)inspect(q.dataset.zoom,q.querySelector('img').alt,q.dataset.light==='1');
+});
+$('zoom').onclick=e=>{if(e.target===$('zoom')||e.target===$('zoomPic')||e.target.closest('#close'))$('zoom').close()};
+function route(){
+    const target=list.findIndex(s=>s.id===location.hash.slice(1));page=Math.max(target,0);
+    list.forEach((x,i)=>{x.hidden=i!==page;if(i===page)nav[i].setAttribute('aria-current','page');else nav[i].removeAttribute('aria-current')});
+    $('num').textContent=fmt(page+1);$('fill').style.width=(100*(page+1)/list.length)+'%';
+    $('back').disabled=!page;$('forward').disabled=page===list.length-1;$('footnote').textContent=labels[page];
+    window.scrollTo(0,0);
+}
+function move(i){if(i>=0&&i<list.length)location.hash=list[i].id}
+addEventListener('hashchange',route);
+$('back').onclick=()=>move(page-1);$('forward').onclick=()=>move(page+1);
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+    catch{$('full').hidden=true}
+};
+document.addEventListener('fullscreenchange',()=>{const t=document.fullscreenElement?'退出全屏':'全屏';$('full').querySelector('span').textContent=t;$('full').setAttribute('aria-label',t)});
+document.addEventListener('keydown',e=>{
+    if($('zoom').open||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.target.tagName==='INPUT'&&!['PageDown','PageUp','F','f'].includes(e.key))return;
+    if(['ArrowRight','PageDown','ArrowLeft','PageUp','Home','End'].includes(e.key)){
+        e.preventDefault();
+        if(e.key==='Home')move(0);else if(e.key==='End')move(list.length-1);
+        else move(page+(['ArrowRight','PageDown'].includes(e.key)?1:-1));
+    }else if(e.key.toLowerCase()==='f'&&!$('full').hidden)$('full').click()
+});
+let lastWheel=0,delta=0;
+addEventListener('wheel',e=>{
+    if($('zoom').open||e.ctrlKey||e.metaKey||innerWidth<901||document.documentElement.scrollHeight>innerHeight+1)return;
+    if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
+    const now=performance.now();
+    if(now-lastWheel<630)return;
+    delta+=e.deltaY*(e.deltaMode===1?24:1);
+    if(Math.abs(delta)>54){move(page+Math.sign(delta));lastWheel=now;delta=0;}
+},{passive:true});
+let family=0,side=0;
+function kin(){
+    const f=data.families[family], parent=f.animals;
+    $('portraits').classList.toggle('full',Boolean(side));
+    $('portraits').innerHTML=parent.map((p,i)=>{
+        const title=i===2?'子代':i?'母本':'父本',id=side?p.body:p.face;
+        let name=i===2?(family?'孟加拉猫':'边牧 × 松狮'):family?p.short:p.title;
+        return (i===1?'<div class="sign">+</div>':i===2?'<div class="sign">'+forward+'</div>':'')+
+          '<figure><div class="plate">'+img(id,title+' · '+p.title,'',true)+'</div><figcaption><span class="k '+(i===2?'em':'')+'">'+title+'</span>'+esc(name)+'</figcaption></figure>';
+    }).join('');
+    $('kinNote').innerHTML='<b>母本体型权重</b>　躯干 '+f.bias.trunk+'%　·　耳朵 '+f.bias.ear+'%　·　尾巴 '+f.bias.tail+'%';
+}
+options('familySel',['边牧 × 松狮','孟加拉猫'],0,i=>{family=i;kin()});
+options('familyView',['正面','全身'],0,i=>{side=i;kin()});kin();
+let eyeFamily=0,eyeMode=0,eyeSource=2;
+function swapEye(i){
+    eyeSource=i;const q=data.eyes[eyeFamily].items[i],name=['父本','母本','子代'][i]+'眼睛';
+    $('eyeHero').innerHTML=img(q.prefix,name+' · 同一子代网格')+'<span class="flag">'+name+'</span>';
+    [...$('eyesList').children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+}
+function iris(){
+    const family=data.eyes[eyeFamily];
+    $('eyesList').classList.toggle('atlas',!!eyeMode);
+    $('eyesList').innerHTML=family.items.map((p,i)=>{
+        const name=['父本','母本','子代'][i],label=i===2?'继承后':p.label;
+        return '<button type="button" class="pick" aria-pressed="'+(i===eyeSource)+'"><span class="label"><b>'+name+'</b><span class="meta">'+esc(label)+'</span></span><span class="visual"><img src="'+asset(eyeMode?p.plate:p.prefix+'-detail')+'" alt="'+name+(eyeMode?'虹膜与瞳孔贴图':'眼周特写')+'"></span></button>'
+    }).join('');
+    [...$('eyesList').children].forEach((el,i)=>el.onclick=()=>swapEye(i));swapEye(eyeSource)
+}
+options('eyeFamily',['暹罗猫 × 狸花猫','哈士奇 × 金毛','卷毛猫'],0,i=>{eyeFamily=i;eyeSource=2;iris()});
+options('eyeMode',['眼部特写','UV2 贴图'],0,i=>{eyeMode=i;iris()});iris();
+let breed=1,attr=0;
+const preload=[];
+function showShape(){
+    const pet=data.shapes[breed],p=pet.edits[attr], index=Number($('level').value),v=p.values[index];
+    const caption=(v>0?'+':'')+v+p.unit;
+    $('editval').textContent=caption;
+    $('level').setAttribute('aria-label',p.label);$('level').setAttribute('aria-valuetext',caption);
+    $('shapeA').textContent=pet.breed+' · 标准体型';$('shapeB').textContent=p.label+' '+caption;
+    for(const [id,j] of [['original',5],['modified',index]]){
+        const n=p.prefix+j,el=$(id),label=id==='original'?$('shapeA').textContent:$('shapeB').textContent;
+        if(el.dataset.zoom!==n){const pic=el.querySelector('img');pic.src=asset(n);el.dataset.zoom=n;pic.alt=label;el.setAttribute('aria-label','放大'+label)}
+    }
+}
+function prepShape(){
+    const cur=data.shapes[breed].edits[attr];preload.length=0;
+    $('level').value=[1,10,10,9][attr];$('lower').textContent=cur.values[0]+'%';
+    $('higher').textContent='+'+cur.values[10]+'%';
+    showShape();
+    cur.values.forEach((_,i)=>{const a=new Image();a.src=asset(cur.prefix+i);preload.push(a)})
+}
+options('shapeFamily',data.shapes.map(a=>a.breed),breed,i=>{breed=i;prepShape()});
+options('shapeAttr',data.shapes[0].edits.map(a=>a.label),attr,i=>{attr=i;prepShape()});
+$('level').oninput=showShape;$('level').onchange=showShape;$('level').onpointerup=()=>requestAnimationFrame(()=>$('level').blur());$('reset').onclick=()=>{$('level').value=5;showShape()};prepShape();
+let rule=0,mesh=0,offset=0;
+function pattern(){
+    const chosen=data.procedural[rule],which=mesh?'mesh':'fur';
+    const preview=(p,tag,t)=>'<figure>'+img(p[which],tag+' · '+t,'',true)+'<figcaption class="caption"><span class="k">'+tag+'</span>'+esc(t)+'</figcaption></figure>';
+    $('procParents').innerHTML=chosen.parents.map((p,i)=>preview(p,i?'母本':'父本',p.name+' · '+chosen.types[i])).join('');
+    $('procChildren').innerHTML=chosen.offspring.slice(offset,offset+2).map((p,i)=>preview(p,'子代 '+(i+1),'种子 '+p.seed)).join('');
+    $('procRule').innerHTML='<div class="sub">双亲的花纹类型</div><h3>'+chosen.types.join(' × ')+'</h3><svg class="diagram" aria-hidden="true" viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 8H197M188 1l9 7-9 7" stroke="#6491ad" stroke-width="1.45" fill="none"/></svg><p>'+esc(chosen.note)+'</p>'+
+        (chosen.offspring.length>2?'<button class="nextseed" type="button" id="seed">换一组种子　'+(offset/2+1)+' / '+(chosen.offspring.length/2)+'</button>':'');
+    if($('seed'))$('seed').onclick=()=>{offset=(offset+2)%chosen.offspring.length;pattern();$('seed').focus({preventScroll:true})}
+}
+options('patternType',data.procedural.map(d=>d.label),0,i=>{rule=i;offset=0;pattern()});
+options('patternView',['带毛','网格'],0,i=>{mesh=i;pattern()});pattern();
+let genNum=0,genView=0;
+function generate(){
+    const t=data.gen[genNum],view=['uv','body','face'][genView],family=t.a.name+' × '+t.b.name;
+    const card=(obj,cap,alt)=>'<figure>'+img(obj[view],alt,view==='uv'?'uv':'')+'<figcaption>'+esc(cap)+'</figcaption></figure>';
+    $('caseName').textContent=family;
+    const child=view==='uv'?'<figure><div class="mstack">'+img(t.body,'子代贴图 · 全身')+img(t.face,'子代贴图 · 正面')+'</div><figcaption>上模效果</figcaption></figure>':
+        '<figure>'+img(t.uv,'子代 UV','uv')+'<figcaption>子代贴图</figcaption></figure>';
+    $('genFamily').innerHTML='<div class="pairset">'+card(t.a,view==='uv'?'父本 UV':'父本','父本 · '+t.a.name)+card(t.b,view==='uv'?'母本 UV':'母本','母本 · '+t.b.name)+'</div><div class="kinarrow">'+forward+'</div><div class="resultpair">'+card(t,view==='uv'?'子代 UV':'子代','子代 · '+family)+child+'</div>';
+    $('genNote').innerHTML=genView?'<b>外观对照</b>　子代贴在父本网格上，仅比较花色。':'<b>蓝线和橙线</b>　标出贴回网格时需要对齐的两组接缝。';
+    [...$('caseDots').children].forEach((el,i)=>el.setAttribute('aria-pressed',genNum===i));
+}
+$('caseDots').innerHTML=data.gen.map((q,i)=>'<button type="button" title="'+esc(q.a.name+' × '+q.b.name)+'" aria-label="第 '+(i+1)+' 组 · '+esc(q.a.name+' × '+q.b.name)+'"></button>').join('');
+[...$('caseDots').children].forEach((bt,i)=>bt.onclick=()=>{genNum=i;generate()});
+$('casePrev').onclick=()=>{genNum=(genNum+data.gen.length-1)%data.gen.length;generate()};
+$('caseNext').onclick=()=>{genNum=(genNum+1)%data.gen.length;generate()};
+options('genMode',['UV 输入与输出','全身对照','正面对照'],0,i=>{genView=i;generate()});generate();
+route();
+</script>
+</body>
+</html>

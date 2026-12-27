@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 <meta name="color-scheme" content="light">
-<title>三维宠物毛发 · 训练过程</title>
+<title>从一张照片到三维毛发</title>
 <style>
 :root{--ink:#18242e;--body:#3b4b58;--rule:#d9e1e6;--blue:#175888;--base:#f0f4f6;--vh:100vh;--top:clamp(52px,6.9vh,70px);--size:clamp(15px,1.19vw,21px)}
 @supports (height:100dvh){:root{--vh:100dvh}}
@@ -21,10 +21,10 @@ button{border:0;background:none;cursor:pointer;padding:0}
 [hidden]{display:none!important}
 .wrap{width:min(92%,1720px);margin:auto}
 header{border-bottom:1px solid var(--rule)}
-header .wrap{height:var(--top);display:flex;gap:clamp(18px,2.6vw,48px)}
+header .wrap{height:var(--top);display:flex;gap:clamp(16px,2.6vw,48px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap}
 header a{display:flex;align-items:center;position:relative;text-decoration:none;font-weight:500;color:var(--body)}
 header a[aria-current]{color:var(--blue);font-weight:650}
-header a[aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+header a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
 section{height:calc(var(--vh) - var(--top) - 1px);min-height:440px;padding:clamp(18px,3.4vh,44px) 0 clamp(14px,2.6vh,30px);display:flex;flex-direction:column;gap:clamp(12px,2.2vh,26px)}
 .lead{margin-top:.35em;color:var(--body);font-size:clamp(16px,1.37vw,23px)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -39,13 +39,68 @@ figure{min-width:0;min-height:0;display:flex;flex-direction:column;justify-conte
 video{display:block;width:100%;min-height:0;max-height:100%;object-fit:contain;cursor:zoom-in;background:#fff}
 video:fullscreen{cursor:zoom-out;height:100%}
 figcaption{text-align:center;font-weight:600;line-height:1.5;padding-top:.3em}
-@media(max-width:760px){section{height:auto;min-height:0}.stage,.stage.two{grid-template-columns:1fr;flex:none}}
+.flow{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;--cell:min(23.6vw,470px)}
+.flow.pair{--cell:min(42vw,calc((var(--vh) - 330px)*1.3333),860px)}
+.flow figure{width:var(--cell);flex:none}
+.flow figure img,.flow figure video{width:100%;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in}
+.flow video{filter:brightness(1.025)}
+.flow figcaption{min-height:3.3em}
+.flow .out figcaption{color:var(--blue)}
+figcaption small{display:block;font-weight:400;font-size:.8em;color:var(--body)}
+figcaption small a{color:inherit}
+.op{flex:0 0 auto;width:clamp(92px,9.4vw,170px);padding:0 .3em;margin-bottom:3.3em;text-align:center;color:var(--blue);font-weight:620;font-size:.92em;line-height:1.35}
+.op svg{display:block;width:100%;height:1.6em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plus{flex:0 0 auto;width:clamp(26px,3vw,54px);margin-bottom:1.9em;text-align:center;font-size:clamp(26px,2.6vw,44px);color:var(--blue)}
+img:fullscreen{object-fit:contain;background:#fff;cursor:zoom-out}
+@media(max-width:760px){.flow,.flow.pair{flex-direction:column;--cell:min(92%,420px)}.op,.plus{margin:0;width:auto}.op svg{display:none}.op::after{content:" ↓"}.flow figcaption{min-height:0}section{height:auto;min-height:0}.stage,.stage.two{grid-template-columns:1fr;flex:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="#films">训练过程</a><a href="#views">固定视角</a></div></header>
+<header><div class="wrap"><a href="#body">无毛 Mesh</a><a href="#furred">带毛图</a><a href="#turn">一圈视角</a><a href="#flow">毛流初始值</a><a href="#films">训练过程</a><a href="#views">固定视角</a></div></header>
 <main class="wrap">
-<section id="films">
+<section id="body" hidden>
+  <h2>从一张照片得到<b>无毛 Mesh</b></h2>
+  <div class="bar"><div class="seg" data-pet></div></div>
+  <div class="flow">
+    <figure><img data-src="photo" alt=""><figcaption><span data-photo></span></figcaption></figure>
+    <div class="op">GPT Image 2.6<svg viewBox="0 0 120 24" preserveAspectRatio="xMidYMid meet"><path d="M4 12h110M106 5l8 7-8 7"/></svg></div>
+    <figure><img data-src="body" alt=""><figcaption>无毛图</figcaption></figure>
+    <div class="op">Hunyuan3D<svg viewBox="0 0 120 24" preserveAspectRatio="xMidYMid meet"><path d="M4 12h110M106 5l8 7-8 7"/></svg></div>
+    <figure class=out><video data-src="mesh" muted playsinline preload="auto"></video><figcaption>无毛 Mesh</figcaption></figure>
+  </div>
+</section>
+<section id="furred" hidden>
+  <h2>在 Mesh 上生成<b>带毛图</b></h2>
+  <div class="bar"><div class="seg" data-pet></div></div>
+  <div class="flow">
+    <figure><img data-src="side" alt=""><figcaption>Mesh 渲染的侧面图</figcaption></figure>
+    <div class="plus">+</div>
+    <figure><img data-src="photo" alt=""><figcaption><span data-photo></span></figcaption></figure>
+    <div class="op">GPT Image 2.6<svg viewBox="0 0 120 24" preserveAspectRatio="xMidYMid meet"><path d="M4 12h110M106 5l8 7-8 7"/></svg></div>
+    <figure class=out><img data-src="furred" alt=""><figcaption>带毛图</figcaption></figure>
+  </div>
+</section>
+<section id="turn" hidden>
+  <h2>两张图一起，生成<b>一圈视角</b></h2>
+  <div class="bar"><div class="seg" data-pet></div></div>
+  <div class="flow">
+    <figure><video data-src="mesh" muted playsinline preload="auto"></video><figcaption>Mesh 渲染图</figcaption></figure>
+    <div class="plus">+</div>
+    <figure><img data-src="furred" alt=""><figcaption>带毛图</figcaption></figure>
+    <div class="op">MiniMax-H3<br>+ SolarRenderer<svg viewBox="0 0 120 24" preserveAspectRatio="xMidYMid meet"><path d="M4 12h110M106 5l8 7-8 7"/></svg></div>
+    <figure class=out><video data-src="turn" muted playsinline preload="auto"></video><figcaption>带毛的一圈</figcaption></figure>
+  </div>
+</section>
+<section id="flow" hidden>
+  <h2>预测毛流，作为<b>训练初始值</b></h2>
+  <div class="bar"><div class="seg" data-pet></div></div>
+  <div class="flow pair">
+    <figure><video data-src="turn" muted playsinline preload="auto"></video><figcaption>带毛的一圈</figcaption></figure>
+    <div class="op">毛流预测模型<svg viewBox="0 0 120 24" preserveAspectRatio="xMidYMid meet"><path d="M4 12h110M106 5l8 7-8 7"/></svg></div>
+    <figure class=out><video data-src="flow" muted playsinline preload="auto"></video><figcaption>初始毛发，颜色表示毛流方向</figcaption></figure>
+  </div>
+</section>
+<section id="films" hidden>
   <div><h1>从初始状态到完整毛发，<b>约 40 秒</b></h1>
   <p class="lead">画面 5 倍速播放。计时为单张 RTX 4080 SUPER 上的训练时间。</p></div>
   <div class="bar"><div class="seg" data-pick><button>并排</button><button>小熊猫</button><button>边牧</button></div>
@@ -69,7 +124,33 @@ figcaption{text-align:center;font-weight:600;line-height:1.5;padding-top:.3em}
 </main>
 <script>
 const sections=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('header a')],pages=[];
+const PETS=[['border_collie','边牧'],['red_panda','小熊猫'],['siamese','暹罗猫']];
+const PHOTO={border_collie:'网上找的原图<small>来源：<a href="https://bordercollie.hr/cash02big.htm">bordercollie.hr</a></small>',
+  red_panda:'网上找的原图<small>来源：<a href="https://lifestyle.livemint.com/smart-living/environment/on-international-red-panda-day-a-look-at-a-species-in-peril-111631948707165.html">Mint Lounge</a></small>',
+  siamese:'相近的示意照片<small>来源：<a href="https://www.rawpixel.com/image/6067388/free-public-domain-cc0-photo">rawpixel</a>，CC0</small>'};
+const steps=[];
+const full=e=>document.fullscreenElement?document.exitFullscreen():e.requestFullscreen?.();
+function pet(k){
+  for(const st of steps){
+    st.btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+    st.s.querySelectorAll('[data-photo]').forEach(e=>e.innerHTML=PHOTO[PETS[k][0]]);
+    st.media.forEach(e=>{const n='assets/'+(e.dataset.src==='side'?'mesh':e.dataset.src)+'_'+PETS[k][0];
+      if(e.tagName==='IMG')e.src=n+'.jpg';else{e.poster=n+'.jpg';e.src=n+'.mp4'}});
+  }
+}
 for(const s of sections){
+  if(s.querySelector('[data-pet]')){
+    const box=s.querySelector('[data-pet]'),media=[...s.querySelectorAll('[data-src]')],vids=media.filter(e=>e.tagName==='VIDEO');
+    let on=false,paused=false;
+    const go=()=>{if(on&&!paused)vids.forEach(v=>v.play().catch(()=>{}))},again=()=>{vids.forEach(v=>{v.pause();v.currentTime=0});go()};
+    box.innerHTML=PETS.map(p=>'<button>'+p[1]+'</button>').join('');
+    const btns=[...box.children];btns.forEach((b,i)=>b.onclick=()=>{pet(i);paused=false;go()});
+    media.forEach(e=>e.onclick=()=>full(e));
+    if(vids[0])vids[0].onended=again;
+    steps.push({s,btns,media});
+    pages.push({restart(){on=true;paused=false;again()},stop(){on=false;vids.forEach(v=>v.pause())},toggle(){paused=!paused;paused?vids.forEach(v=>v.pause()):go()}});
+    continue;
+  }
   const figs=[...s.querySelectorAll('figure')],vids=figs.map(f=>f.querySelector('video')),stage=s.querySelector('.stage');
   const picks=[...s.querySelectorAll('[data-pick] button')],play=s.querySelector('[data-play]'),pair=picks.length>figs.length;
   let running=true;
@@ -87,9 +168,10 @@ for(const s of sections){
   picks.forEach((b,i)=>b.onclick=()=>pick(i));
   const toggle=()=>{running=!running;running?start():(stop(),label())};
   play.onclick=toggle;s.querySelector('[data-restart]').onclick=restart;
-  vids.forEach(v=>v.onclick=()=>document.fullscreenElement?document.exitFullscreen():v.requestFullscreen?.());
+  vids.forEach(v=>v.onclick=()=>full(v));
   pick(0,false);pages.push({restart,stop,toggle});
 }
+pet(0);
 let now=0;
 function route(){
   now=Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash));

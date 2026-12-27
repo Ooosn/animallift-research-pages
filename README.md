@@ -10,11 +10,11 @@
 
 从 760 只亲本扩展到 5,000 个三维个体。切换眼球材质、调节体型，对比条件采样与双亲生图两种花纹生成方式。
 
-### 三维宠物毛发 · 训练过程
+### 从一张照片到三维毛发 · 流程与训练过程
 
-[打开训练短片](https://ooosn.github.io/animallift-research-pages/pages/2026-12-28/training-films/index.html)
+[打开流程展示](https://ooosn.github.io/animallift-research-pages/pages/2026-12-28/training-films/index.html)
 
-小熊猫和边牧从初始状态到完整毛发的训练短片，5 倍速播放；另有三只动物的固定视角对照。
+边牧、小熊猫、暹罗猫的完整流程：无毛 Mesh、带毛图、一圈视角、毛流初始值，最后是训练短片。
 
 ## 2026-12-21
 

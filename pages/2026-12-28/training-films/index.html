@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>三维宠物毛发 · 训练过程</title>
+<style>
+:root{--ink:#18242e;--body:#3b4b58;--rule:#d9e1e6;--blue:#175888;--base:#f0f4f6;--vh:100vh;--top:clamp(52px,6.9vh,70px);--size:clamp(15px,1.19vw,21px)}
+@supports (height:100dvh){:root{--vh:100dvh}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:var(--size)/1.58 "Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,figure{margin:0}
+h1,h2{font-size:clamp(26px,min(2.68vw,4.5vh),45px);line-height:1.34;font-weight:650;letter-spacing:-.03em}
+b{font-weight:650;color:var(--blue)}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #2681c9;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(92%,1720px);margin:auto}
+header{border-bottom:1px solid var(--rule)}
+header .wrap{height:var(--top);display:flex;gap:clamp(18px,2.6vw,48px)}
+header a{display:flex;align-items:center;position:relative;text-decoration:none;font-weight:500;color:var(--body)}
+header a[aria-current]{color:var(--blue);font-weight:650}
+header a[aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+section{height:calc(var(--vh) - var(--top) - 1px);min-height:440px;padding:clamp(18px,3.4vh,44px) 0 clamp(14px,2.6vh,30px);display:flex;flex-direction:column;gap:clamp(12px,2.2vh,26px)}
+.lead{margin-top:.35em;color:var(--body);font-size:clamp(16px,1.37vw,23px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--base);padding:4px;border-radius:9px;gap:2px}
+.seg button{padding:.42em 1em;border-radius:6px;color:var(--body);white-space:nowrap}
+.seg button[aria-pressed=true]{color:var(--blue);background:#fff;box-shadow:0 1px 4px #122d491a;font-weight:650}
+.acts{display:flex;gap:1.4em}
+.acts button{color:var(--blue);font-weight:560;padding:.4em 0}
+.stage{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr;gap:clamp(12px,2vw,36px)}
+.stage.two{grid-template-columns:1fr 1fr}
+figure{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+video{display:block;width:100%;min-height:0;max-height:100%;object-fit:contain;cursor:zoom-in;background:#fff}
+video:fullscreen{cursor:zoom-out;height:100%}
+figcaption{text-align:center;font-weight:600;line-height:1.5;padding-top:.3em}
+@media(max-width:760px){section{height:auto;min-height:0}.stage,.stage.two{grid-template-columns:1fr;flex:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#films">训练过程</a><a href="#views">固定视角</a></div></header>
+<main class="wrap">
+<section id="films">
+  <div><h1>从初始状态到完整毛发，<b>约 40 秒</b></h1>
+  <p class="lead">画面 5 倍速播放。计时为单张 RTX 4080 SUPER 上的训练时间。</p></div>
+  <div class="bar"><div class="seg" data-pick><button>并排</button><button>小熊猫</button><button>边牧</button></div>
+  <div class="acts"><button data-play>暂停</button><button data-restart>从头播放</button></div></div>
+  <div class="stage two">
+    <figure><video src="assets/film_red_panda.mp4" poster="assets/film_red_panda.jpg" muted loop playsinline preload="auto"></video><figcaption>小熊猫 · 37.2 秒</figcaption></figure>
+    <figure><video src="assets/film_border_collie.mp4" poster="assets/film_border_collie.jpg" muted loop playsinline preload="auto"></video><figcaption>边牧 · 41.2 秒</figcaption></figure>
+  </div>
+</section>
+<section id="views" hidden>
+  <div><h2>固定视角，看毛发<b>由粗到细</b></h2>
+  <p class="lead">两个视角同步显示，依次经过粗、中、细三级和最后的逐根精修。</p></div>
+  <div class="bar"><div class="seg" data-pick><button>小熊猫</button><button>边牧</button><button>暹罗猫</button></div>
+  <div class="acts"><button data-play>暂停</button><button data-restart>从头播放</button></div></div>
+  <div class="stage">
+    <figure><video src="assets/views_red_panda.mp4" poster="assets/views_red_panda.jpg" muted loop playsinline preload="auto"></video></figure>
+    <figure><video src="assets/views_border_collie.mp4" poster="assets/views_border_collie.jpg" muted loop playsinline preload="metadata"></video></figure>
+    <figure><video src="assets/views_siamese.mp4" poster="assets/views_siamese.jpg" muted loop playsinline preload="metadata"></video></figure>
+  </div>
+</section>
+</main>
+<script>
+const sections=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('header a')],pages=[];
+for(const s of sections){
+  const figs=[...s.querySelectorAll('figure')],vids=figs.map(f=>f.querySelector('video')),stage=s.querySelector('.stage');
+  const picks=[...s.querySelectorAll('[data-pick] button')],play=s.querySelector('[data-play]'),pair=picks.length>figs.length;
+  let running=true;
+  const shown=()=>vids.filter((v,i)=>!figs[i].hidden);
+  const label=()=>play.textContent=running?'暂停':'播放';
+  const start=()=>{label();if(running)shown().forEach(v=>v.play().catch(()=>{}))};
+  const stop=()=>vids.forEach(v=>v.pause());
+  const restart=()=>{stop();vids.forEach(v=>v.currentTime=0);running=true;start()};
+  const pick=(k,go=true)=>{
+    picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+    figs.forEach((f,i)=>f.hidden=pair?k>0&&i!==k-1:i!==k);
+    stage.classList.toggle('two',pair&&k===0);
+    if(go)restart();
+  };
+  picks.forEach((b,i)=>b.onclick=()=>pick(i));
+  const toggle=()=>{running=!running;running?start():(stop(),label())};
+  play.onclick=toggle;s.querySelector('[data-restart]').onclick=restart;
+  vids.forEach(v=>v.onclick=()=>document.fullscreenElement?document.exitFullscreen():v.requestFullscreen?.());
+  pick(0,false);pages.push({restart,stop,toggle});
+}
+let now=0;
+function route(){
+  now=Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash));
+  sections.forEach((s,i)=>{s.hidden=i!==now;i===now?links[i].setAttribute('aria-current','page'):links[i].removeAttribute('aria-current')});
+  pages.forEach((p,i)=>i===now?p.restart():p.stop());scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'&&now<sections.length-1)location.hash=sections[now+1].id;
+  else if(e.key==='ArrowLeft'&&now>0)location.hash=sections[now-1].id;
+  else if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();pages[now].toggle()}
+});
+route();
+</script>
+</body>
+</html>
